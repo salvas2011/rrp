@@ -1,5 +1,5 @@
 {
-  "name": "repara-reutiliza-prolonga",
+  "name": "rrp",
   "main": "worker.js",
   "compatibility_date": "2025-11-01",
   "assets": {
@@ -8,7 +8,7 @@
     "run_worker_first": ["/api/*", "/data/*", "/img/*"]
   },
   "kv_namespaces": [
-    { "binding": "CONTENT", "id": "COLA_AQUI_O_ID_DO_KV" }
+    { "binding": "CONTENT", "id": "93103705f15041dca79776045d948559" }
   ],
   "ai": { "binding": "AI" }
 }
