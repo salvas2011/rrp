@@ -1,0 +1,87 @@
+[
+  {
+    "id": "rep-ps5-hdmi",
+    "categoria": "Consola",
+    "aparelho": "PlayStation 5",
+    "avaria": "Porta HDMI avariada (troca)",
+    "preco": 99.9,
+    "preco_tipo": "Valor indicado",
+    "indicacao": "Menos de 20 % do valor da consola, segundo a oficina",
+    "oficina": "mediatronik",
+    "fonte": "Resposta da Mediatronik por email",
+    "data": "2026-11-01"
+  },
+  {
+    "id": "rep-portatil-sem-imagem",
+    "categoria": "Portátil",
+    "aparelho": "Portátil",
+    "avaria": "Liga mas não dá imagem",
+    "preco": 159.9,
+    "preco_tipo": "Normalmente",
+    "indicacao": "Poupança de pelo menos 70 % face a um novo, segundo a oficina",
+    "oficina": "mediatronik",
+    "fonte": "Resposta da Mediatronik por email",
+    "data": "2026-11-01"
+  },
+  {
+    "id": "rep-portatil-lcd",
+    "categoria": "Portátil",
+    "aparelho": "Portátil",
+    "avaria": "Troca do LCD (ecrã)",
+    "preco": 129.9,
+    "preco_tipo": "Em média",
+    "indicacao": "Poupança de pelo menos 70 % face a um novo, segundo a oficina",
+    "oficina": "mediatronik",
+    "fonte": "Resposta da Mediatronik por email",
+    "data": "2026-11-01"
+  },
+  {
+    "id": "rep-portatil-nao-liga",
+    "categoria": "Portátil",
+    "aparelho": "Portátil",
+    "avaria": "Não liga",
+    "preco": 159.9,
+    "preco_tipo": "Normalmente",
+    "indicacao": "Poupança de pelo menos 70 % face a um novo, segundo a oficina",
+    "oficina": "mediatronik",
+    "fonte": "Resposta da Mediatronik por email",
+    "data": "2026-11-01"
+  },
+  {
+    "id": "rep-aquece-limpeza",
+    "categoria": "Portátil",
+    "aparelho": "Portátil",
+    "avaria": "Desliga-se por aquecimento (limpeza interna e massa térmica)",
+    "preco": 59.9,
+    "preco_tipo": "Valor indicado",
+    "indicacao": "Poupança de pelo menos 80 % face a um novo, segundo a oficina",
+    "oficina": "mediatronik",
+    "fonte": "Resposta da Mediatronik por email",
+    "data": "2026-11-01",
+    "guia": "portatil-aquece-limpeza"
+  },
+  {
+    "id": "rep-portatil-teclado",
+    "categoria": "Portátil",
+    "aparelho": "Portátil",
+    "avaria": "Troca do teclado",
+    "preco": 129.9,
+    "preco_tipo": "Em média",
+    "indicacao": "Poupança de pelo menos 70 % face a um novo, segundo a oficina",
+    "oficina": "mediatronik",
+    "fonte": "Resposta da Mediatronik por email",
+    "data": "2026-11-01"
+  },
+  {
+    "id": "rep-portatil-dobradicas",
+    "categoria": "Portátil",
+    "aparelho": "Portátil",
+    "avaria": "Apoios das dobradiças partidos (reparação)",
+    "preco": 99.9,
+    "preco_tipo": "Valor indicado",
+    "indicacao": "Poupança de pelo menos 70 % face a um novo, segundo a oficina",
+    "oficina": "mediatronik",
+    "fonte": "Resposta da Mediatronik por email",
+    "data": "2026-11-01"
+  }
+]

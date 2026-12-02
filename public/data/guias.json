@@ -1,0 +1,825 @@
+[
+  {
+    "id": "telemovel-camera-seguranca",
+    "titulo": "Como transformar um telemóvel antigo numa câmara de segurança",
+    "tipo": "reutilizar",
+    "aparelho": "Telemóvel",
+    "dificuldade": 2,
+    "tempo": "30 a 45 min",
+    "custo": "0 a 10 € (suporte e cabo), estimativa",
+    "risco": "Médio",
+    "resumo": "Usa um telemóvel que está parado na gaveta como câmara Wi-Fi e vê a tua casa no telemóvel que usas todos os dias, com alerta de movimento.",
+    "estado": "Por testar",
+    "fotos": false,
+    "revisao": "2026-11-02",
+    "precisas": [
+      "Um telemóvel antigo que ainda liga, com ecrã e câmara a funcionar (Android ou iPhone)",
+      "Rede Wi-Fi em casa",
+      "Carregador e cabo em bom estado",
+      "Suporte, tripé pequeno ou fita adesiva de dupla face",
+      "O teu telemóvel atual, para veres as imagens",
+      "Pano de microfibra para limpar a lente"
+    ],
+    "antes": [
+      {
+        "tipo": "aviso",
+        "titulo": "Bateria",
+        "texto": "Antes de mais, olha para a bateria. Se o ecrã estiver a levantar ou a traseira estiver empenada, a bateria está inchada: não uses este telemóvel e leva-o a um ponto de recolha de resíduos eletrónicos. Um telemóvel ligado ao carregador todo o dia é o maior risco desta ideia. Põe-no num sítio ventilado, longe de cortinas e papéis, e nunca debaixo de almofadas."
+      },
+      {
+        "tipo": "aviso",
+        "titulo": "Privacidade",
+        "texto": "Filma só o que é teu. Não apontes a câmara para a rua, para os vizinhos nem para divisões onde as pessoas esperam privacidade, e avisa quem vive contigo. Para uso fora de casa ou em espaços partilhados há regras próprias, vê o site da CNPD (cnpd.pt)."
+      },
+      {
+        "tipo": "info",
+        "titulo": "Segurança digital",
+        "texto": "Cria uma conta nova só para a câmara, com uma palavra-passe forte e diferente das outras. Não abras portas no router para ver a imagem de fora de casa."
+      }
+    ],
+    "passos": [
+      {
+        "titulo": "Vê o estado do telemóvel",
+        "texto": "Liga o telemóvel e confirma que a câmara funciona na app de câmara. Limpa a lente com o pano de microfibra e vê se a bateria está normal, sem inchaço.",
+        "nota": {
+          "tipo": "aviso",
+          "texto": "Se a bateria estiver inchada, pára aqui."
+        }
+      },
+      {
+        "titulo": "Deixa-o limpo",
+        "texto": "Apaga fotos, apps e contas pessoais. O ideal é fazer uma reposição de fábrica e usar só uma conta nova para a câmara. Instala as atualizações de segurança que ainda existirem.",
+        "nota": {
+          "tipo": "dica",
+          "texto": "Se o telemóvel já não recebe atualizações, liga-o à rede de convidados do router, se tiveres, para ficar separado dos teus outros aparelhos."
+        }
+      },
+      {
+        "titulo": "Escolhe a app",
+        "texto": "Há duas opções simples. A Alfred Camera funciona em Android e iPhone: instalas no telemóvel antigo (modo câmara) e no teu (modo visualizador). A IP Webcam é só para Android e transmite o vídeo na tua rede Wi-Fi, com mais controlo. As funções grátis mudam com o tempo, por isso confirma na loja de apps."
+      },
+      {
+        "titulo": "Configura a app",
+        "texto": "Na Alfred Camera, entra com a conta nova e escolhe Câmara no antigo e Visualizador no teu. Na IP Webcam, define uma palavra-passe nas definições, carrega em Iniciar servidor e abre o endereço que aparece no browser do teu telemóvel, ligado à mesma rede Wi-Fi."
+      },
+      {
+        "titulo": "Escolhe o sítio",
+        "texto": "Põe o telemóvel perto de uma tomada, num suporte fixo, com a vista que queres. Evita a luz direta do sol e vidros que reflitam. Deixa as saídas de ar livres e não o tapes.",
+        "nota": {
+          "tipo": "dica",
+          "texto": "Usa um carregador de qualidade e, se o telemóvel permitir, limita a carga a 80 %."
+        }
+      },
+      {
+        "titulo": "Testa de dia e de noite",
+        "texto": "Passa à frente da câmara e vê se chega o alerta de movimento. Repete com a luz apagada para saberes o que a câmara apanha à noite. Passada uma hora, toca no telemóvel: deve estar morno, nunca quente."
+      }
+    ],
+    "parar": {
+      "intro": "Desliga o telemóvel e tira o carregador se:",
+      "itens": [
+        "O telemóvel ficar quente demais para o segurares",
+        "Sentires cheiro a queimado ou vires a bateria a inchar",
+        "A app reiniciar o telemóvel várias vezes seguidas"
+      ]
+    },
+    "confirmar": [
+      "Vês imagem ao vivo no teu telemóvel",
+      "Recebes alerta quando algo se mexe à frente da câmara",
+      "Uma hora depois, o telemóvel continua só morno"
+    ],
+    "custoBeneficio": "Evitas comprar uma câmara nova e dás uso a um aparelho que ia para a gaveta ou para o lixo. A qualidade fica abaixo de uma câmara própria, sobretudo à noite, e a bateria envelhece mais depressa ligada sempre à corrente. Serve para vigiar uma divisão em casa, não para segurança crítica.",
+    "fontes": [
+      "Descrições das apps Alfred Camera e IP Webcam nas lojas de aplicações.",
+      "Guia escrito para este projeto, ainda sem teste prático com utilizadores."
+    ]
+  },
+  {
+    "id": "portatil-aquece-limpeza",
+    "titulo": "Como limpar um portátil que aquece e se desliga",
+    "tipo": "manter",
+    "aparelho": "Portátil",
+    "dificuldade": 3,
+    "tempo": "1 a 2 horas",
+    "custo": "5 a 15 € em material, estimativa",
+    "risco": "Médio",
+    "resumo": "Tira o pó da ventoinha e do dissipador e, se for preciso, troca a pasta térmica para o portátil deixar de sobreaquecer.",
+    "estado": "Por testar",
+    "fotos": false,
+    "revisao": "2026-11-02",
+    "reparacao_id": "rep-aquece-limpeza",
+    "precisas": [
+      "Chaves de precisão (muitas vezes uma Phillips pequena, confirma no teu modelo)",
+      "Uma púa de plástico ou um cartão velho para soltar patilhas",
+      "Ar comprimido em lata ou um pincel macio",
+      "Álcool isopropílico (90 % ou mais) e papel que não largue pelos",
+      "Pasta térmica, se fores trocá-la",
+      "Uma caixa para separar os parafusos por zona",
+      "O teu telemóvel, para fotografar cada passo",
+      "O manual de serviço do teu modelo, no site do fabricante"
+    ],
+    "antes": [
+      {
+        "tipo": "aviso",
+        "titulo": "Garantia",
+        "texto": "Abrir o portátil pode anular a garantia. Se ainda a tens, leva-o ao serviço oficial."
+      },
+      {
+        "tipo": "aviso",
+        "titulo": "Eletricidade e estática",
+        "texto": "Desliga o portátil, tira o carregador e, se a bateria sair, retira-a. Se a bateria for interna, desliga o conector dela logo que abrires. Toca num objeto de metal antes de mexeres nos componentes. Não uses aspirador, porque gera estática."
+      },
+      {
+        "tipo": "info",
+        "titulo": "Cada modelo é diferente",
+        "texto": "Procura o manual de serviço do teu modelo ou um guia no iFixit antes de começares. Se a tampa não sair sem a partir, pára."
+      }
+    ],
+    "passos": [
+      {
+        "titulo": "Confirma que o problema é calor",
+        "texto": "Abre um programa pesado (um jogo ou um vídeo em alta qualidade) e vê a temperatura com uma app de monitorização, como a HWiNFO no Windows. Temperaturas perto dos 90 °C ou mais com carga, ou o portátil a desligar-se sozinho, apontam para má refrigeração. Anota os valores para comparares no fim.",
+        "nota": {
+          "tipo": "dica",
+          "texto": "Se a temperatura estiver normal e o portátil desligar na mesma, o problema pode ser a bateria ou a fonte. Não abras já, leva a uma oficina."
+        }
+      },
+      {
+        "titulo": "Prepara a bancada",
+        "texto": "Escolhe uma mesa limpa e bem iluminada. Desliga o portátil, tira o carregador e a bateria (se sair) e espera uns minutos. Põe a caixa dos parafusos ao lado."
+      },
+      {
+        "titulo": "Abre a tampa de baixo",
+        "texto": "Tira os parafusos por zonas e guarda-os separados, porque têm tamanhos diferentes. Fotografa cada fase. Solta as patilhas com a púa de plástico, sem forçar, e desliga o conector da bateria assim que o vires.",
+        "nota": {
+          "tipo": "aviso",
+          "texto": "Alguns portáteis têm parafusos escondidos debaixo dos pés de borracha ou de autocolantes."
+        }
+      },
+      {
+        "titulo": "Encontra a ventoinha e o dissipador",
+        "texto": "O dissipador é a peça de metal com tubos de cobre que liga o processador à ventoinha. É nas grelhas finas de saída de ar que o pó se acumula."
+      },
+      {
+        "titulo": "Tira o pó",
+        "texto": "Segura as pás da ventoinha com um palito para não rodarem e sopra com ar comprimido em rajadas curtas. Usa o pincel macio nas grelhas e retira com cuidado o pó acumulado. Não sopres com a boca, porque a humidade danifica a placa."
+      },
+      {
+        "titulo": "Troca a pasta térmica (opcional)",
+        "texto": "Faz isto só se o portátil tiver vários anos ou continuar quente depois da limpeza. Desaperta o dissipador pela ordem inversa dos números gravados, limpa o chip e o dissipador com álcool isopropílico, põe uma gota de pasta do tamanho de um grão de arroz no centro e aperta em cruz, sem exagerar.",
+        "nota": {
+          "tipo": "dica",
+          "texto": "Se tens dúvidas, salta este passo e vai logo ao teste. Só a limpeza já pode melhorar bastante."
+        }
+      },
+      {
+        "titulo": "Fecha e volta a testar",
+        "texto": "Monta tudo pela ordem inversa, volta a ligar o conector da bateria e fecha a tampa com todos os parafusos. Repete o teste do primeiro passo e compara as temperaturas."
+      }
+    ],
+    "parar": {
+      "intro": "Pára e leva a uma oficina se:",
+      "itens": [
+        "Partires uma patilha, uma ficha ou uma fita de ligação",
+        "Sentires cheiro a queimado ou vires a bateria inchada",
+        "O portátil continuar a desligar-se depois da limpeza",
+        "Não tiveres a certeza de como voltar a montar uma peça"
+      ]
+    },
+    "confirmar": [
+      "A temperatura com carga desce em relação à que anotaste",
+      "O portátil aguenta 30 minutos de carga sem desligar",
+      "A ventoinha faz menos barulho"
+    ],
+    "custoBeneficio": "O material custa pouco e uma ventoinha limpa dá mais anos ao portátil. Numa oficina, a limpeza interna com troca de pasta térmica custa cerca de 59,90 €, segundo a Mediatronik. Se o problema não for o calor, a reparação passa a ser outra e vale a pena pedir orçamento.",
+    "fontes": [
+      "Preço da oficina: Mediatronik, resposta por email enviada a este projeto, novembro de 2026.",
+      "Guia escrito para este projeto, ainda sem teste prático com utilizadores.",
+      "Procedimento geral. O teu modelo pode diferir, por isso consulta o manual do fabricante."
+    ]
+  },
+  {
+    "id": "portatil-lento-ssd",
+    "titulo": "Como acelerar um portátil lento com um SSD",
+    "tipo": "melhorar",
+    "aparelho": "Portátil",
+    "dificuldade": 3,
+    "tempo": "1 a 2 horas",
+    "custo": "O preço do SSD, que varia com a capacidade. Sem mão de obra se fizeres tu.",
+    "risco": "Baixo",
+    "resumo": "Troca o disco mecânico por um SSD para o portátil arrancar e abrir programas muito mais depressa, sem comprar um novo.",
+    "estado": "Por testar",
+    "fotos": false,
+    "revisao": "2026-11-02",
+    "precisas": [
+      "Um SSD compatível com o teu portátil (SATA de 2,5 polegadas ou M.2, confirma no manual)",
+      "Chaves de precisão",
+      "Um adaptador ou caixa USB para o SSD, para copiar os dados",
+      "Uma pen USB ou um disco externo para a cópia de segurança",
+      "Software de clonagem, como o Clonezilla (gratuito) ou o do fabricante do SSD",
+      "O manual de serviço do teu modelo"
+    ],
+    "antes": [
+      {
+        "tipo": "aviso",
+        "titulo": "Cópia de segurança",
+        "texto": "Antes de mexeres em discos, copia os ficheiros importantes para um disco externo ou para a nuvem. Se algo correr mal, não os perdes."
+      },
+      {
+        "tipo": "aviso",
+        "titulo": "Garantia e estática",
+        "texto": "Abrir o portátil pode anular a garantia. Desliga-o, tira o carregador e a bateria (se sair), e toca num objeto de metal antes de mexeres nos componentes."
+      },
+      {
+        "tipo": "info",
+        "titulo": "Compra o SSD certo",
+        "texto": "Há SSD SATA de 2,5 polegadas e M.2 (SATA ou NVMe), e nem todos servem em todos os portáteis. Confirma o tipo, o tamanho e a espessura no manual do teu modelo antes de comprares."
+      }
+    ],
+    "passos": [
+      {
+        "titulo": "Confirma que o disco é o problema",
+        "texto": "No Gestor de Tarefas do Windows, vê se o disco aparece quase a 100 % de uso quando o portátil arranca ou abre programas. Se o teu portátil ainda tem um disco mecânico, a troca por um SSD costuma notar-se logo. Cronometra o tempo de arranque para comparares no fim."
+      },
+      {
+        "titulo": "Descobre que SSD aceita",
+        "texto": "Procura o modelo exato do portátil (está numa etiqueta por baixo) e vê no manual ou nas especificações do fabricante que tipo de disco leva e quantos têm lugar."
+      },
+      {
+        "titulo": "Escolhe a capacidade",
+        "texto": "Vê quanto espaço usas hoje e escolhe um SSD com folga. Se tiveres muito mais dados do que o SSD comporta, passa os ficheiros grandes para um disco externo."
+      },
+      {
+        "titulo": "Faz a cópia de segurança",
+        "texto": "Copia fotos, documentos e tudo o que não queres perder para um disco externo, antes de qualquer outra coisa."
+      },
+      {
+        "titulo": "Copia o sistema para o SSD",
+        "texto": "Liga o SSD por USB com o adaptador e usa o Clonezilla ou o software do fabricante para clonar o disco antigo. Se preferires, instala o sistema de raiz no SSD: o arranque fica mais limpo, mas tens de reinstalar os programas.",
+        "nota": {
+          "tipo": "dica",
+          "texto": "Se o SSD tiver menos capacidade do que o disco antigo, o clone só funciona se os dados usados couberem nele."
+        }
+      },
+      {
+        "titulo": "Troca o disco",
+        "texto": "Desliga tudo, abre a tampa de baixo, desaperta o suporte do disco e troca-o pelo SSD. Se for M.2, desaperta o único parafuso, tira o SSD em ângulo e põe o novo na mesma posição."
+      },
+      {
+        "titulo": "Arranca e confirma",
+        "texto": "Fecha o portátil e liga-o. Se o disco novo não aparecer, entra no menu de arranque (BIOS ou UEFI) e confirma que o SSD está lá. Depois repete o cronómetro do primeiro passo."
+      }
+    ],
+    "parar": {
+      "intro": "Pára e pede ajuda se:",
+      "itens": [
+        "O portátil não reconhecer o SSD depois de confirmares o encaixe",
+        "Sentires que tens de forçar uma peça para ela sair ou entrar",
+        "A cópia de segurança ainda não estiver feita"
+      ]
+    },
+    "confirmar": [
+      "O portátil arranca e abre programas mais depressa do que antes",
+      "O Gestor de Tarefas já não mostra o disco quase sempre a 100 %",
+      "Os teus ficheiros estão todos lá"
+    ],
+    "custoBeneficio": "Pagas só o SSD e dás mais anos a um portátil que parecia ultrapassado, em vez de o trocar. Pede preços em mais do que uma loja, porque variam com a capacidade e a marca. Se preferires mandar fazer a troca, pergunta o custo da mão de obra a uma oficina.",
+    "fontes": [
+      "Guia escrito para este projeto, ainda sem teste prático com utilizadores.",
+      "Confirma os detalhes do teu modelo no manual do fabricante."
+    ]
+  },
+  {
+    "id": "portatil-mais-ram",
+    "titulo": "Como aumentar a memória RAM de um portátil",
+    "tipo": "melhorar",
+    "aparelho": "Portátil",
+    "dificuldade": 3,
+    "tempo": "30 a 45 min",
+    "custo": "Varia com o preço da RAM no momento, vê antes de comprar",
+    "risco": "Médio",
+    "resumo": "Se o portátil fica lento com poucos separadores abertos, mais memória pode dar-lhe anos extra. Só serve se a RAM não estiver soldada à placa.",
+    "estado": "Por testar",
+    "fotos": false,
+    "revisao": "2026-12-02",
+    "precisas": [
+      "Chave de precisão do tamanho dos parafusos do teu portátil (muitas vezes Phillips pequena)",
+      "Púa de plástico ou cartão velho para abrir a tampa",
+      "Módulo de RAM compatível com o teu modelo",
+      "Uma caixa para os parafusos",
+      "O manual de serviço do teu modelo, no site do fabricante"
+    ],
+    "antes": [
+      {
+        "tipo": "aviso",
+        "titulo": "Garantia",
+        "texto": "Abrir o portátil pode anular a garantia. Se ainda a tens, pergunta primeiro ao fabricante ou à loja."
+      },
+      {
+        "tipo": "aviso",
+        "titulo": "Eletricidade e estática",
+        "texto": "Desliga o portátil e tira o carregador. Se a bateria sair, retira-a. Antes de tocares na RAM, toca num objeto de metal ligado à terra e segura o módulo só pelos lados."
+      },
+      {
+        "tipo": "info",
+        "titulo": "Nem todos os portáteis aceitam",
+        "texto": "Em muitos portáteis finos a RAM está soldada à placa e não se troca. Descobre isso no passo 1, antes de comprares seja o que for."
+      }
+    ],
+    "passos": [
+      {
+        "titulo": "Vê que memória tens e o que aceita",
+        "texto": "No Windows, abre o Gestor de Tarefas, separador Desempenho, Memória. Vês a quantidade, a velocidade, o tipo (DDR4, DDR5...) e quantas ranhuras estão em uso. Procura também o manual do teu modelo para saber a capacidade máxima e se a RAM é soldada.",
+        "nota": {
+          "tipo": "dica",
+          "texto": "Se o manual disser que a RAM é soldada, ou só uma parte, pára aqui. Neste caso o aumento não é possível."
+        }
+      },
+      {
+        "titulo": "Compra a RAM certa",
+        "texto": "O tipo tem de ser exatamente o que o portátil usa (por exemplo DDR4 SODIMM, que é o formato dos portáteis). Confirma a velocidade e a capacidade máxima no manual. Se o portátil tem duas ranhuras, dois módulos iguais costumam dar melhor desempenho do que um só."
+      },
+      {
+        "titulo": "Faz uma cópia de segurança",
+        "texto": "Guarda os ficheiros importantes noutro sítio. Mexer na RAM é pouco arriscado para os dados, mas vale a pena."
+      },
+      {
+        "titulo": "Desliga e prepara a bancada",
+        "texto": "Desliga o portátil, tira o carregador e a bateria (se sair). Mantém o portátil fechado e espera uns minutos. Trabalha numa mesa limpa e bem iluminada."
+      },
+      {
+        "titulo": "Abre a tampa",
+        "texto": "Alguns portáteis têm uma tampa pequena só para a memória. Outros obrigam a tirar toda a tampa de baixo. Tira os parafusos, guarda-os na caixa e solta as patilhas com a púa, devagar.",
+        "nota": {
+          "tipo": "aviso",
+          "texto": "Se a tampa não sai sem força, pára. Procura no manual ou num guia do teu modelo onde há um parafuso escondido."
+        }
+      },
+      {
+        "titulo": "Troca ou junta o módulo",
+        "texto": "Para tirar um módulo, abre os dois clipes metálicos laterais. O módulo levanta sozinho, inclinado. Puxa-o a direito. Para pôr o novo, encaixa-o inclinado (cerca de 30 graus) até ao fundo e pressiona-o para baixo até os clipes fecharem com um estalido."
+      },
+      {
+        "titulo": "Fecha e liga",
+        "texto": "Põe a tampa, os parafusos e a bateria. Liga o portátil. Se a primeira vez demorar mais, é normal, ele está a reconhecer a memória."
+      },
+      {
+        "titulo": "Confirma no sistema",
+        "texto": "Volta ao Gestor de Tarefas, Desempenho, Memória. A capacidade deve ser a nova. Corre o Diagnóstico de Memória do Windows para ver se há erros."
+      }
+    ],
+    "parar": {
+      "intro": "Pára e leva a uma oficina se:",
+      "itens": [
+        "A RAM for soldada ou não encontrares onde ela está",
+        "Partires uma patilha ou a ranhura da RAM",
+        "O portátil não ligar depois da troca e o módulo antigo também não resolver",
+        "Vires a bateria inchada ou sentires cheiro a queimado"
+      ]
+    },
+    "confirmar": [
+      "O sistema mostra a nova capacidade de memória",
+      "O diagnóstico de memória não encontra erros",
+      "O portátil responde melhor com vários programas abertos"
+    ],
+    "custoBeneficio": "Quando a RAM é substituível, é das melhorias mais baratas e dá efeito visível se o portátil estava no limite da memória. Se a lentidão vem do disco antigo (um disco mecânico), o guia do SSD pode ter mais efeito. Se a RAM for soldada, a opção passa a ser outra.",
+    "fontes": [
+      "Guia escrito para este projeto a partir de procedimentos gerais, ainda sem teste prático com utilizadores.",
+      "Confirma o tipo e o máximo de RAM no manual do fabricante do teu modelo."
+    ]
+  },
+  {
+    "id": "portatil-antigo-linux",
+    "titulo": "Como dar nova vida a um portátil antigo com Linux",
+    "tipo": "reutilizar",
+    "aparelho": "Portátil",
+    "dificuldade": 3,
+    "tempo": "1 a 2 horas",
+    "custo": "0 € de software, uma pen USB de 8 GB ou mais",
+    "risco": "Baixo",
+    "resumo": "Um portátil que já não aguenta o Windows pode continuar a servir para navegar, escrever e ver vídeos com um Linux leve. Instalar apaga o que lá está, por isso começa por guardar o que precisas.",
+    "estado": "Por testar",
+    "fotos": false,
+    "revisao": "2026-12-02",
+    "precisas": [
+      "Um portátil antigo que ainda arranca",
+      "Pen USB com 8 GB ou mais (será apagada)",
+      "Outro computador com internet para preparar a pen",
+      "Carregador do portátil ligado durante todo o processo",
+      "Cerca de 1 hora livre e paciência"
+    ],
+    "antes": [
+      {
+        "tipo": "aviso",
+        "titulo": "Vai apagar tudo",
+        "texto": "Instalar o Linux no disco todo apaga o Windows e os ficheiros que lá estão. Guarda antes o que quiseres manter, num disco externo ou na nuvem."
+      },
+      {
+        "tipo": "aviso",
+        "titulo": "Licenças e contas",
+        "texto": "Se o portátil tem as tuas contas abertas, termina a sessão e apaga-as antes de o dares a alguém."
+      },
+      {
+        "tipo": "info",
+        "titulo": "Experimenta antes de instalar",
+        "texto": "A pen permite usar o Linux sem instalar, só para ver se o Wi-Fi, o som e o ecrã funcionam. Se algo não funcionar, ainda não perdeste nada."
+      }
+    ],
+    "passos": [
+      {
+        "titulo": "Guarda o que importa",
+        "texto": "Copia fotos, documentos e o que quiseres manter para um disco externo ou para a nuvem. Se o portátil era de outra pessoa, confirma com ela."
+      },
+      {
+        "titulo": "Escolhe uma distribuição leve",
+        "texto": "Para portáteis antigos, o Linux Mint na versão Xfce, o Xubuntu e o Lubuntu são escolhas comuns e leves. Se o portátil tem menos de 4 GB de RAM, prefere uma versão Xfce ou LXQt.",
+        "nota": {
+          "tipo": "dica",
+          "texto": "Vê no site oficial de cada distribuição os requisitos mínimos antes de descarregar."
+        }
+      },
+      {
+        "titulo": "Descarrega a imagem do site oficial",
+        "texto": "No outro computador, descarrega o ficheiro ISO só do site oficial da distribuição. Confirma a versão adequada para a tua máquina (a maioria dos portáteis usa 64 bits)."
+      },
+      {
+        "titulo": "Cria a pen de arranque",
+        "texto": "Usa um programa como o Balena Etcher ou o Rufus para gravar o ISO na pen. Escolhe o ISO, escolhe a pen certa e grava.",
+        "nota": {
+          "tipo": "aviso",
+          "texto": "Confirma que escolheste a pen e não outro disco. O programa apaga tudo o que estiver nela."
+        }
+      },
+      {
+        "titulo": "Arranca o portátil pela pen",
+        "texto": "Liga a pen ao portátil, liga-o e carrega logo na tecla do menu de arranque. Costuma ser F12, F2, Esc ou Del, e depende da marca. Escolhe a pen na lista.",
+        "nota": {
+          "tipo": "dica",
+          "texto": "Se o portátil arrancar o Windows em vez da pen, desliga e tenta outra tecla. Em alguns modelos é preciso desativar o Secure Boot na BIOS."
+        }
+      },
+      {
+        "titulo": "Experimenta em modo live",
+        "texto": "A maioria das distribuições deixa experimentar sem instalar. Liga ao Wi-Fi, vê um vídeo, testa o som, o teclado e o ecrã."
+      },
+      {
+        "titulo": "Instala",
+        "texto": "Quando estiveres satisfeito, escolhe Instalar. Segue o assistente e, quando perguntar, escolhe apagar o disco e instalar. Não desligues o portátil nem tires o carregador durante a instalação."
+      },
+      {
+        "titulo": "Atualiza e termina",
+        "texto": "Depois de reiniciar sem a pen, instala as atualizações que o sistema propuser. Abre o navegador e confirma que tudo funciona."
+      }
+    ],
+    "parar": {
+      "intro": "Pára e pede ajuda se:",
+      "itens": [
+        "O portátil não arrancar pela pen depois de tentares as teclas habituais",
+        "O Wi-Fi, o ecrã ou o disco não aparecerem em modo live",
+        "A instalação parar a meio",
+        "Não tiveres a certeza de ter guardado o que precisas"
+      ]
+    },
+    "confirmar": [
+      "O portátil arranca sem a pen",
+      "O Wi-Fi, o som e o teclado funcionam",
+      "As atualizações instalaram",
+      "Consegues navegar, abrir documentos e ver vídeos sem a máquina engasgar"
+    ],
+    "custoBeneficio": "O software é grátis e o portátil pode continuar útil para tarefas simples. Não vai correr jogos pesados nem programas só de Windows. Se o disco for mecânico e antigo, trocar por um SSD (outro guia) melhora mais do que o sistema.",
+    "fontes": [
+      "Guia escrito para este projeto a partir de procedimentos gerais, ainda sem teste prático com utilizadores.",
+      "Requisitos e passos de instalação: site oficial da distribuição que escolheres."
+    ]
+  },
+  {
+    "id": "telemovel-leitor-musica",
+    "titulo": "Como usar um telemóvel antigo como leitor de música",
+    "tipo": "reutilizar",
+    "aparelho": "Telemóvel",
+    "dificuldade": 1,
+    "tempo": "15 a 20 min",
+    "custo": "0 a 10 € (cabo ou coluna, se não tiveres)",
+    "risco": "Baixo",
+    "resumo": "Um telemóvel que já não usas no dia a dia serve como leitor de música ou rádio para a cozinha, a oficina ou o quarto, ligado a uma coluna.",
+    "estado": "Por testar",
+    "fotos": false,
+    "revisao": "2026-12-02",
+    "precisas": [
+      "Um telemóvel antigo que liga e tem som",
+      "Uma coluna Bluetooth, ou um cabo para ligar a uma coluna ou aparelhagem",
+      "Carregador em bom estado",
+      "Rede Wi-Fi, se quiseres música em streaming"
+    ],
+    "antes": [
+      {
+        "tipo": "aviso",
+        "titulo": "Bateria",
+        "texto": "Antes de começares, olha para o telemóvel. Se o ecrã estiver a levantar ou a traseira empenada, a bateria está inchada: não o uses nem o carregues e leva-o a um ponto de recolha de resíduos eletrónicos."
+      },
+      {
+        "tipo": "aviso",
+        "titulo": "Carregamento",
+        "texto": "Não o deixes a carregar tapado ou debaixo de almofadas. Põe-no num sítio ventilado."
+      }
+    ],
+    "passos": [
+      {
+        "titulo": "Vê o estado do telemóvel",
+        "texto": "Liga-o, vê se a bateria está normal e se o som e o ecrã funcionam. Se a bateria estiver inchada, pára aqui."
+      },
+      {
+        "titulo": "Deixa-o só para a música",
+        "texto": "Apaga o que for pessoal e entra só nas contas de música que vais usar. Apaga apps de que não precisas para o telemóvel ficar mais rápido."
+      },
+      {
+        "titulo": "Escolhe como ouvir",
+        "texto": "Podes usar uma app de streaming, ouvir rádio pela internet ou copiar ficheiros de música para o telemóvel e ouvir sem Wi-Fi. A segunda opção poupa dados e funciona offline."
+      },
+      {
+        "titulo": "Liga à coluna",
+        "texto": "Emparelha por Bluetooth, ou usa um cabo (jack ou USB-C, conforme o telemóvel e a coluna). Testa o som a um volume baixo e sobe devagar."
+      },
+      {
+        "titulo": "Escolhe o sítio",
+        "texto": "Põe o telemóvel perto de uma tomada, num sítio estável e ventilado, longe de água e do sol direto.",
+        "nota": {
+          "tipo": "dica",
+          "texto": "Nas definições de bateria, se existir a opção, limita o carregamento a 80 por cento para gastar menos a bateria."
+        }
+      },
+      {
+        "titulo": "Usa e revê",
+        "texto": "Passados uns dias, vê se o telemóvel aquece mais do que o normal. Se aquecer muito ou a bateria começar a inchar, deixa de o usar."
+      }
+    ],
+    "parar": {
+      "intro": "Deixa de o usar se:",
+      "itens": [
+        "O telemóvel aquecer muito a carregar",
+        "Vires o ecrã a levantar ou a traseira empenada",
+        "Sentires cheiro estranho"
+      ]
+    },
+    "confirmar": [
+      "A música toca sem cortes",
+      "O telemóvel não aquece de forma anormal",
+      "O sítio onde ficou está ventilado e longe de líquidos"
+    ],
+    "custoBeneficio": "É a forma mais fácil de reutilizar um telemóvel: não custa quase nada e evita comprar uma coluna ou rádio novo. O risco principal é a bateria envelhecida, por isso a inspeção vem sempre primeiro.",
+    "fontes": [
+      "Guia escrito para este projeto a partir de procedimentos gerais, ainda sem teste prático com utilizadores."
+    ]
+  },
+  {
+    "id": "telemovel-lento-espaco",
+    "titulo": "Como dar fôlego a um telemóvel lento sem gastar dinheiro",
+    "tipo": "manter",
+    "aparelho": "Telemóvel",
+    "dificuldade": 1,
+    "tempo": "30 a 60 min",
+    "custo": "0 €",
+    "risco": "Baixo",
+    "resumo": "Muitos telemóveis lentos estão só cheios, desatualizados ou com apps a mais. Antes de pensar em trocar, tenta estes passos simples.",
+    "estado": "Por testar",
+    "fotos": false,
+    "revisao": "2026-12-02",
+    "precisas": [
+      "O telemóvel e o carregador",
+      "Ligação Wi-Fi",
+      "Um sítio para guardar fotos e ficheiros (nuvem, computador ou disco)"
+    ],
+    "antes": [
+      {
+        "tipo": "info",
+        "titulo": "Cópia de segurança primeiro",
+        "texto": "Guarda as fotos e os ficheiros importantes antes de apagares seja o que for."
+      },
+      {
+        "tipo": "aviso",
+        "titulo": "Bateria",
+        "texto": "Se o telemóvel aquece muito, se desliga com bateria cheia ou se o ecrã levanta, não é problema de software. Leva-o a uma oficina ou a um ponto de recolha."
+      }
+    ],
+    "passos": [
+      {
+        "titulo": "Reinicia",
+        "texto": "Desliga e volta a ligar. Parece óbvio, mas resolve muitas lentidões e liberta memória."
+      },
+      {
+        "titulo": "Vê o espaço livre",
+        "texto": "Nas Definições, procura Armazenamento. Se tiver menos de 10 a 15 por cento livre, o telemóvel tende a ficar lento."
+      },
+      {
+        "titulo": "Guarda as fotos e vídeos",
+        "texto": "Passa fotos e vídeos para a nuvem ou para o computador, confirma que lá estão e só depois os apaga do telemóvel."
+      },
+      {
+        "titulo": "Apaga apps que não usas",
+        "texto": "Desinstala o que não abres há meses. Vê também quais as apps que gastam mais espaço e bateria nas Definições."
+      },
+      {
+        "titulo": "Limpa a cache",
+        "texto": "No Android, podes limpar a cache das apps maiores nas Definições. No iPhone, apagar e voltar a instalar a app tem efeito parecido."
+      },
+      {
+        "titulo": "Atualiza",
+        "texto": "Instala as atualizações do sistema e das apps, se ainda existirem para o teu modelo.",
+        "nota": {
+          "tipo": "dica",
+          "texto": "Se o telemóvel já não recebe atualizações de segurança, evita usá-lo para bancos e contas importantes."
+        }
+      },
+      {
+        "titulo": "Se continuar lento, repõe de fábrica",
+        "texto": "Com a cópia de segurança feita, faz uma reposição de fábrica nas Definições e restaura só o essencial. É o último recurso antes de pensar em trocar o aparelho.",
+        "nota": {
+          "tipo": "aviso",
+          "texto": "A reposição apaga tudo. Confirma a cópia e sabe as palavras-passe das tuas contas antes de começares."
+        }
+      }
+    ],
+    "parar": {
+      "intro": "Pára e pede ajuda se:",
+      "itens": [
+        "O telemóvel aquecer muito ou se desligar sozinho",
+        "Vires o ecrã a levantar",
+        "Não tiveres cópia de segurança e o telemóvel te pedir para apagar tudo"
+      ]
+    },
+    "confirmar": [
+      "Tens mais espaço livre do que antes",
+      "As apps abrem mais depressa",
+      "O telemóvel não aquece nem reinicia sozinho"
+    ],
+    "custoBeneficio": "Não custa nada e muitas vezes chega. Se mesmo depois disto o telemóvel for lento ou a bateria não durar, a troca de bateria numa oficina pode custar muito menos do que comprar um novo. Pede orçamento antes de decidir.",
+    "fontes": [
+      "Guia escrito para este projeto a partir de procedimentos gerais, ainda sem teste prático com utilizadores.",
+      "Os nomes dos menus mudam com a marca e a versão do sistema."
+    ]
+  },
+  {
+    "id": "apagar-dados-antes-de-entregar",
+    "titulo": "Como apagar os teus dados antes de vender, dar ou reciclar um aparelho",
+    "tipo": "reutilizar",
+    "aparelho": "Telemóvel e portátil",
+    "dificuldade": 2,
+    "tempo": "30 a 60 min",
+    "custo": "0 €",
+    "risco": "Baixo",
+    "resumo": "Antes de um aparelho mudar de mãos, tens de o limpar bem. Assim ele pode ser reutilizado por outra pessoa e tu não deixas contas, fotos nem mensagens para trás.",
+    "estado": "Por testar",
+    "fotos": false,
+    "revisao": "2026-12-02",
+    "precisas": [
+      "O aparelho e o carregador",
+      "As palavras-passe das tuas contas (Apple, Google, Microsoft)",
+      "Um sítio para a cópia de segurança",
+      "Uma agulha de SIM, se o telemóvel tiver gaveta"
+    ],
+    "antes": [
+      {
+        "tipo": "aviso",
+        "titulo": "Bloqueios de conta",
+        "texto": "Se não terminares sessão na conta e não desligares funções como o Encontrar o meu iPhone ou o Encontrar o meu dispositivo, o novo dono pode ficar com um aparelho bloqueado que só tu desbloqueias."
+      },
+      {
+        "tipo": "info",
+        "titulo": "Cópia primeiro",
+        "texto": "A reposição de fábrica apaga tudo. Guarda antes o que queres manter."
+      }
+    ],
+    "passos": [
+      {
+        "titulo": "Faz a cópia de segurança",
+        "texto": "Guarda fotos, contactos, mensagens e ficheiros na nuvem ou num computador. Confirma que consegues abrir os ficheiros copiados."
+      },
+      {
+        "titulo": "Termina sessão e desliga os bloqueios",
+        "texto": "No telemóvel, sai da conta Apple ou Google e desativa o Encontrar o meu iPhone ou o Encontrar o meu dispositivo. Num portátil, sai das contas Microsoft e de outras apps."
+      },
+      {
+        "titulo": "Tira o cartão SIM e o cartão de memória",
+        "texto": "Retira o SIM e, se houver, o cartão microSD. São teus e têm dados."
+      },
+      {
+        "titulo": "Repõe o aparelho de fábrica",
+        "texto": "No iPhone, nas Definições, Geral, Transferir ou repor o iPhone, Apagar conteúdo e definições. No Android, nas Definições, Sistema, Repor, Apagar todos os dados. No Windows, nas Definições, Sistema, Recuperação, Repor este PC, Remover tudo. Os nomes mudam com a versão.",
+        "nota": {
+          "tipo": "dica",
+          "texto": "No Windows, a opção de limpar a unidade demora mais, mas torna a recuperação de dados muito mais difícil."
+        }
+      },
+      {
+        "titulo": "Confirma que está limpo",
+        "texto": "Quando o aparelho arrancar, deve mostrar o ecrã de configuração inicial, sem a tua conta. Não o configures com a tua conta outra vez."
+      },
+      {
+        "titulo": "Entrega-o bem",
+        "texto": "Se o vais dar ou vender, entrega-o com o carregador. Se já não serve, leva-o a um ponto de recolha de resíduos de equipamentos elétricos e eletrónicos."
+      }
+    ],
+    "parar": {
+      "intro": "Pára e pede ajuda se:",
+      "itens": [
+        "O aparelho te pedir uma conta ou palavra-passe que já não sabes",
+        "Não conseguires terminar a sessão ou desligar o bloqueio",
+        "A reposição falhar a meio"
+      ]
+    },
+    "confirmar": [
+      "O aparelho arranca no ecrã inicial de configuração",
+      "A tua conta já não aparece nas definições",
+      "Retiraste o SIM e o cartão de memória"
+    ],
+    "custoBeneficio": "Custa só tempo. Um aparelho bem limpo pode ser reutilizado por outra pessoa, o que prolonga a vida dele e protege os teus dados. Se o vais entregar para reciclagem, apaga na mesma.",
+    "fontes": [
+      "Guia escrito para este projeto a partir de procedimentos gerais, ainda sem teste prático com utilizadores.",
+      "Os nomes dos menus mudam com a marca, o sistema e a versão. Confirma no suporte do fabricante."
+    ]
+  },
+  {
+    "id": "disco-antigo-externo",
+    "titulo": "Como transformar um disco antigo num disco externo USB",
+    "tipo": "reutilizar",
+    "aparelho": "Portátil",
+    "dificuldade": 2,
+    "tempo": "15 a 30 min",
+    "custo": "8 a 15 €, estimativa, numa caixa para discos",
+    "risco": "Baixo",
+    "resumo": "Se trocaste o disco do portátil por um SSD, o antigo pode continuar útil como disco externo para cópias e ficheiros menos importantes.",
+    "estado": "Por testar",
+    "fotos": false,
+    "revisao": "2026-12-02",
+    "precisas": [
+      "Um disco de 2,5 polegadas que já saiu de um portátil",
+      "Uma caixa USB para esse tipo de disco",
+      "Cabo USB (normalmente vem com a caixa)",
+      "Uma chave pequena, se a caixa tiver parafusos"
+    ],
+    "antes": [
+      {
+        "tipo": "info",
+        "titulo": "Disco certo, caixa certa",
+        "texto": "A maioria dos discos de portátil é SATA. Os SSD M.2 NVMe usam outro tipo de caixa. Confirma o tipo e a espessura (7 mm ou 9,5 mm) antes de comprar."
+      },
+      {
+        "tipo": "aviso",
+        "titulo": "Não guardes a única cópia",
+        "texto": "Um disco antigo pode falhar sem aviso. Usa-o para cópias extra ou ficheiros que não te custa perder, nunca como única cópia do que é importante."
+      },
+      {
+        "tipo": "aviso",
+        "titulo": "Dados do antigo dono",
+        "texto": "Se o disco tinha ficheiros teus ou de outra pessoa, apaga-os de forma segura antes de o dares."
+      }
+    ],
+    "passos": [
+      {
+        "titulo": "Confirma o tipo de disco",
+        "texto": "Vê a etiqueta do disco: o formato (2,5 polegadas ou M.2), a ligação (SATA ou NVMe) e a espessura."
+      },
+      {
+        "titulo": "Compra a caixa",
+        "texto": "Escolhe a caixa que corresponde ao teu disco. Para SATA de 2,5 polegadas há caixas simples com ligação USB."
+      },
+      {
+        "titulo": "Monta o disco",
+        "texto": "Abre a caixa, encaixa o disco no conector, com cuidado para não forçar, e fecha."
+      },
+      {
+        "titulo": "Liga ao computador",
+        "texto": "Liga a caixa por USB. O computador deve reconhecer o disco. Se pedir para o formatar, escolhe um formato que funcione nos teus computadores (exFAT funciona em Windows e Mac).",
+        "nota": {
+          "tipo": "aviso",
+          "texto": "Formatar apaga tudo o que estiver no disco."
+        }
+      },
+      {
+        "titulo": "Vê a saúde do disco",
+        "texto": "No Windows, programas como o CrystalDiskInfo mostram o estado do disco. Se aparecer um aviso, evita usá-lo para o que importa."
+      },
+      {
+        "titulo": "Escolhe para que o usas",
+        "texto": "Cópias secundárias, ficheiros grandes pouco usados, um arquivo de fotos que também tens noutro sítio."
+      }
+    ],
+    "parar": {
+      "intro": "Deixa de o usar se:",
+      "itens": [
+        "O computador não reconhecer o disco",
+        "O disco fizer ruídos estranhos",
+        "Aparecer um aviso de saúde do disco"
+      ]
+    },
+    "confirmar": [
+      "O computador reconhece o disco",
+      "Consegues copiar e abrir um ficheiro de teste",
+      "O estado de saúde do disco não mostra avisos"
+    ],
+    "custoBeneficio": "Por uma caixa barata, evitas comprar um disco externo novo para cópias menos críticas. Não é uma solução para guardar tudo o que é importante.",
+    "fontes": [
+      "Guia escrito para este projeto a partir de procedimentos gerais, ainda sem teste prático com utilizadores."
+    ]
+  }
+]
