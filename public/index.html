@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Repara, Reutiliza, Prolonga</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: plataforma de oficina em tema claro. Barra fixa no topo, guias em grelha, guia no formato passo a passo, diagnóstico com formulário e resultado lado a lado. */
+:root{
+  --bg:#F5F7F6; --surface:#FFFFFF; --soft:#EDF1EF; --ink:#14201C; --muted:#586861; --line:#D9E0DD;
+  --accent:#1D4ED8; --accent-soft:#E7EEFE; --accent-ink:#FFFFFF;
+  --good:#0E7A53; --good-bg:#DDF3E9; --warn:#8A5200; --warn-bg:#FCEBCB; --bad:#B42318; --bad-bg:#FBDDD9;
+  --t-reutilizar:#0E7A53; --t-manter:#1D4ED8; --t-melhorar:#B26A00; --t-reparar:#6B4FBB;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+img{max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:var(--accent)}
+.inner{width:100%;max-width:1112px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding-block:10px}
+.brand{font-weight:600;font-size:1.02rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.nav{display:flex;gap:2px;overflow-x:auto;max-width:100%}
+.nav a{padding:7px 12px;border-radius:4px;color:var(--muted);text-decoration:none;font-weight:500;white-space:nowrap}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+.nav a[aria-current=page]{background:var(--accent-soft);color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.band{background:var(--surface);border-bottom:1px solid var(--line)}
+.hero{padding-block:34px 28px}
+.tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 10px;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 10px;font-weight:600;text-wrap:balance}
+h3{font-size:1.02rem;margin:0 0 4px;font-weight:600}
+.lead{font-size:1.05rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+.note{color:var(--muted);font-size:.86rem;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-weight:500;font-size:.92rem;border-radius:4px;padding:9px 15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(.94);background:var(--accent)}
+.btn[disabled]{opacity:.55;cursor:default}
+.stack{display:flex;flex-direction:column;gap:20px;padding-block:24px 56px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;min-width:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.toolbar input,.toolbar select{width:auto;flex:1 1 180px;max-width:320px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.84rem;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;padding:5px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+input,select{font:inherit;font-size:.92rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-width:0;width:100%}
+input[type=number]{font-family:var(--mono)}
+label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--muted);min-width:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+@media (max-width:460px){.fields{grid-template-columns:minmax(0,1fr)}}
+.hint{font-size:.78rem;color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.gcard{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;text-decoration:none;color:var(--ink);min-width:0}
+.gcard:hover{border-color:var(--accent)}
+.gcard h3{font-size:1.05rem;line-height:1.3}
+.gcard p{margin:0;color:var(--muted);font-size:.9rem}
+.gmeta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:auto;padding-top:6px;font-size:.8rem;color:var(--muted)}
+.tipo{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tipo::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--dot,var(--muted))}
+[data-tipo=reutilizar]{--dot:var(--t-reutilizar)}[data-tipo=manter]{--dot:var(--t-manter)}[data-tipo=melhorar]{--dot:var(--t-melhorar)}[data-tipo=reparar]{--dot:var(--t-reparar)}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots i{width:9px;height:9px;border-radius:2px;background:var(--line)}
+.dots i.on{background:var(--ink)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.76rem;font-weight:500;background:var(--soft);color:var(--muted)}
+.p-good{background:var(--good-bg);color:var(--good)}.p-warn{background:var(--warn-bg);color:var(--warn)}.p-bad{background:var(--bad-bg);color:var(--bad)}.p-acc{background:var(--accent-soft);color:var(--accent)}
+.crumb{font-size:.85rem;color:var(--muted);margin:0 0 14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:18px 0}
+.facts div{background:var(--surface);padding:10px 14px;min-width:0}
+.facts b{display:block;font-size:.72rem;font-weight:500;color:var(--muted);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.callout{border-radius:5px;padding:11px 13px;background:var(--soft);font-size:.9rem}
+.callout b.k{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.callout.aviso{background:var(--warn-bg);color:#4A2C00}.callout.aviso b.k{color:var(--warn)}
+.callout.info{background:var(--accent-soft)}.callout.info b.k{color:var(--accent)}
+.callout.dica{background:var(--good-bg);color:#0A3D2A}.callout.dica b.k{color:var(--good)}
+.callout.stop{background:var(--bad-bg);color:#5A130C}.callout.stop b.k{color:var(--bad)}
+.callout p{margin:0}
+.list{display:flex;flex-direction:column;gap:10px}
+ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px}
+ol.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px}
+.sn{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--accent);line-height:1.1}
+ol.steps p{margin:0 0 8px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.src{font-size:.82rem;color:var(--muted)}
+.ph h1{margin-bottom:6px}
+.verdict{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:5px;margin-bottom:14px}
+.verdict .lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.verdict .big{font-size:1.8rem;font-weight:600;line-height:1.1}
+.v-good{background:var(--good-bg);color:var(--good)}.v-bad{background:var(--warn-bg);color:var(--warn)}.v-none{background:var(--soft);color:var(--muted)}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.cost{border:1px solid var(--line);border-radius:5px;padding:10px 12px;min-width:0}
+.cost.win{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.cost .k{font-size:.8rem;color:var(--muted)}
+.cost .n{font-family:var(--mono);font-size:1.25rem;font-weight:500}
+.cost .s{font-size:.76rem;color:var(--muted)}
+.meter{margin:0 0 14px}
+.meter .k{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.bar2{position:relative;height:8px;background:var(--soft);border:1px solid var(--line);border-radius:4px}
+.bar2 i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--accent)}
+.bar2 b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+ul.why{margin:0 0 12px;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.sub{border:1px solid var(--line);border-radius:5px;padding:14px;background:var(--surface)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:.78rem;white-space:nowrap}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.cur td{background:var(--soft)}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:500}
+.shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.shop{border:1px solid var(--line);border-radius:5px;padding:12px 14px;min-width:0}
+.shop p{margin:2px 0;font-size:.88rem;overflow-wrap:anywhere}
+.inline{display:flex;flex-wrap:wrap;gap:8px}
+.inline input{flex:1 1 220px;width:auto}
+.idea{border:1px solid var(--line);border-radius:5px;padding:12px 14px;margin-top:10px}
+.idea p{margin:2px 0;font-size:.9rem}
+.empty{color:var(--muted);padding:16px 0}
+footer.foot{border-top:1px solid var(--line);background:var(--surface);padding-block:18px;color:var(--muted);font-size:.82rem}
+.pv{background:var(--warn-bg);color:#4A2C00;border-bottom:1px solid var(--line);padding-block:8px;font-size:.88rem}
+.pv .row{align-items:center}
+.pv .btn{padding:5px 11px;font-size:.84rem}
+textarea{font:inherit;font-size:.92rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-width:0;width:100%;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rep{margin-top:10px}
+.thumb{width:72px;height:54px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+pre.code{background:var(--soft);border-radius:5px;padding:12px;overflow-x:auto;font-family:var(--mono);font-size:.78rem;margin:8px 0}
+.filebtn{display:inline-block;flex-direction:row;color:var(--ink);font-size:.92rem;cursor:pointer}
+.foot a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="inner bar">
+    <a class="brand" href="#guias">Repara, Reutiliza, Prolonga</a>
+    <nav class="nav" id="nav" aria-label="Secções">
+      <a href="#guias" data-r="guias">Guias</a>
+      <a href="#diagnostico" data-r="diag">Diagnóstico</a>
+      <a href="#reparacoes" data-r="rep">Reparações</a>
+      <a href="#direito" data-r="direito">Direito à reparação</a>
+      <a href="#sobre" data-r="sobre">Sobre</a>
+    </nav>
+  </div>
+</header>
+<div class="pv" id="pv" hidden></div>
+
+<main>
+  <section id="v-guias" class="view">
+    <div class="band hero">
+      <div class="inner">
+        <p class="tag">Reparar, reutilizar, manter</p>
+        <h1>Dá mais vida aos teus aparelhos</h1>
+        <p class="lead">Guias passo a passo para telemóveis, portáteis e consolas, e uma ferramenta que ajuda a decidir se compensa reparar ou comprar outro.</p>
+        <div class="row">
+          <a class="btn primary" href="#diagnostico">O meu aparelho avariou</a>
+          <button class="btn" id="cta-old" type="button">Tenho um aparelho antigo</button>
+        </div>
+      </div>
+    </div>
+    <div class="inner stack">
+      <div class="toolbar" id="toolbar">
+        <div class="chips" id="f-tipo" role="group" aria-label="Tipo de guia"></div>
+        <select id="f-dev" aria-label="Aparelho"><option value="">Todos os aparelhos</option></select>
+        <input id="f-q" type="search" placeholder="Procurar um guia" aria-label="Procurar um guia" autocomplete="off">
+      </div>
+      <p class="note" id="g-count" style="margin:0"></p>
+      <div id="grid" class="grid3"><p class="empty">A carregar os guias...</p></div>
+      <section class="card" id="ai-ideas" data-ai hidden>
+        <h2>Não encontras o teu aparelho?</h2>
+        <p class="note">Diz o que tens e a IA sugere ideias para o reutilizar. São sugestões, ainda sem guia verificado.</p>
+        <div class="inline">
+          <input id="ai-dev" type="text" maxlength="120" placeholder="Ex.: Samsung Galaxy S7, portátil de 2012, iPad 2" aria-label="Aparelho antigo">
+          <button class="btn primary" id="ai-go" type="button">Sugerir ideias</button>
+        </div>
+        <div id="ai-out" aria-live="polite"></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="v-guia" class="view" hidden></section>
+
+  <section id="v-diag" class="view" hidden>
+    <div class="inner stack">
+      <header class="ph">
+        <p class="tag">Diagnóstico</p>
+        <h1>Compensa reparar?</h1>
+        <p class="lead" style="margin:0">Escolhe o aparelho e a avaria. Vês o preço, onde reparar e se compensa mais reparar ou comprar outro.</p>
+      </header>
+      <div class="two">
+        <form class="card" id="d-form" autocomplete="off">
+          <h2>O teu aparelho</h2>
+          <p class="note" id="d-ex">Os valores já preenchidos são um exemplo ilustrativo. Escolhe Portátil ou Consola para veres preços reais da base de dados.</p>
+          <div class="fields">
+            <label>Tipo de aparelho
+              <select id="d-cat"></select></label>
+            <label>Marca e modelo (opcional)
+              <input id="d-aparelho" type="text" maxlength="80" placeholder="Ex.: Samsung Galaxy A52"></label>
+            <label class="full">Avaria
+              <select id="d-avaria"></select></label>
+            <label class="full" id="d-desc-wrap">Descreve a avaria
+              <input id="d-desc" type="text" maxlength="160" value="Ecrã partido"></label>
+            <label>Idade do aparelho (anos)
+              <input id="d-idade" type="number" inputmode="decimal" min="0" step="0.5" value="3"></label>
+            <label>Orçamento da reparação (€)
+              <input id="d-orc" type="number" inputmode="decimal" min="0" step="0.01" value="90"></label>
+            <p class="hint full" id="d-orc-src" style="margin:-6px 0 0"></p>
+            <label class="full">Preço de um aparelho equivalente, novo ou recondicionado (€)
+              <input id="d-novo" type="number" inputmode="decimal" min="0" step="0.01" value="300"></label>
+            <label>Vida útil depois de reparar (anos)
+              <input id="d-vr" type="number" inputmode="decimal" min="0.1" step="0.1"></label>
+            <label>Vida útil do equivalente (anos)
+              <input id="d-vn" type="number" inputmode="decimal" min="0.1" step="0.1"></label>
+            <p class="hint full" style="margin:-6px 0 0">As vidas úteis são pressupostos meus, por tipo de aparelho. Altera se souberes melhor.</p>
+          </div>
+        </form>
+        <div class="list" style="min-width:0">
+          <section class="card" aria-labelledby="h-res">
+            <h2 id="h-res">Resultado</h2>
+            <div id="d-res" aria-live="polite"></div>
+          </section>
+          <section class="card" id="d-ai-box" data-ai hidden>
+            <h3>Não tens um orçamento?</h3>
+            <p class="note">A IA estima um preço de reparação. Não é verificado, por isso pede sempre um orçamento a uma oficina.</p>
+            <button class="btn" id="d-ai-btn" type="button">Pedir estimativa à IA</button>
+            <div id="d-ai-out" aria-live="polite"></div>
+          </section>
+          <section class="card">
+            <h2>Onde reparar</h2>
+            <div id="d-onde" class="shops"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-rep" class="view" hidden>
+    <div class="inner stack">
+      <header class="ph">
+        <p class="tag">Base de dados</p>
+        <h1>Preços de reparação</h1>
+        <p class="lead" style="margin:0">Preços indicados por oficinas, com a fonte e a data. A lista cresce de semana a semana.</p>
+      </header>
+      <div class="card">
+        <div class="toolbar" style="margin-bottom:12px">
+          <select id="r-cat" aria-label="Tipo de aparelho"></select>
+          <span class="note" id="r-count" style="margin:0"></span>
+        </div>
+        <div class="tw"><table id="r-table"></table></div>
+        <p class="note" style="margin:12px 0 0">São valores que as oficinas indicaram, podem mudar e não substituem um orçamento.</p>
+      </div>
+      <section class="card">
+        <h2>Oficinas</h2>
+        <div id="r-shops" class="shops"></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="v-sobre" class="view" hidden>
+    <div class="inner stack">
+      <header class="ph">
+        <p class="tag">Sobre</p>
+        <h1>Como isto funciona</h1>
+      </header>
+      <div class="two">
+        <section class="card sec">
+          <h2>O projeto</h2>
+          <p style="margin:0">É um projeto escolar sobre o desperdício eletrónico. A ideia é mostrar que um aparelho avariado ou antigo nem sempre tem de ir para o lixo: muitas vezes dá para reparar, melhorar, manter ou dar-lhe outro uso.</p>
+        </section>
+        <section class="card sec">
+          <h2>Como decidimos</h2>
+          <p style="margin:0">Dividimos o orçamento da reparação pelos anos que o aparelho deve durar depois de reparado e comparamos com o custo por ano de um equivalente. Se a reparação custar mais de metade do preço de um equivalente, recomendamos substituir. O modelo não assume que reparar é sempre melhor.</p>
+        </section>
+        <section class="card sec">
+          <h2>De onde vêm os dados</h2>
+          <p style="margin:0">Os preços vêm de oficinas que responderam ao projeto, sempre com a fonte e a data. Onde ainda não há dados, como nos telemóveis, a ferramenta usa o orçamento que introduzires ou uma estimativa da IA, marcada como não verificada.</p>
+        </section>
+        <section class="card sec">
+          <h2>Limites</h2>
+          <ul class="plain">
+            <li>Os guias ainda não foram testados por pessoas sem experiência.</li>
+            <li>As vidas úteis são estimativas, e a confiança do resultado diz isso mesmo.</li>
+            <li>O impacto ambiental ainda não entra nas contas.</li>
+            <li>Cada aparelho é diferente. Em caso de dúvida, pede a opinião de um técnico.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section id="v-direito" class="view" hidden>
+    <div class="inner stack">
+      <header class="ph">
+        <p class="tag">Direito à reparação</p>
+        <h1>Se o compraste, deves poder arranjá-lo</h1>
+        <p class="lead" style="margin:0">O direito à reparação é a ideia de que quem compra um aparelho deve ter acesso a peças, ferramentas e informação para o reparar, em casa ou numa oficina independente. É a parte da lei e do mercado que decide se uma reparação é possível e quanto custa, por isso afeta diretamente as contas deste projeto.</p>
+      </header>
+
+      <section class="card sec">
+        <h2>O que se pede</h2>
+        <div class="grid3">
+          <div><h3>Peças e ferramentas</h3><p class="note" style="margin:0">Que os fabricantes vendam peças sobressalentes e ferramentas a qualquer pessoa, a preços razoáveis, e não só às suas oficinas.</p></div>
+          <div><h3>Manuais e diagnósticos</h3><p class="note" style="margin:0">Que a informação que os técnicos oficiais usam, como esquemas, manuais e códigos de erro, também esteja ao alcance dos outros.</p></div>
+          <div><h3>Software sem bloqueios</h3><p class="note" style="margin:0">Que uma peça nova não seja recusada pelo aparelho só porque o software a "emparelha" ao número de série.</p></div>
+        </div>
+      </section>
+
+      <div class="two">
+        <section class="card sec">
+          <h2>Porque importa</h2>
+          <ul class="plain">
+            <li><b>Preço.</b> Se só o fabricante repara, ele define o preço e pode preferir vender um aparelho novo. Com oficinas independentes há concorrência.</li>
+            <li><b>Oficinas locais.</b> Sem acesso a peças e informação, as oficinas pequenas têm de recusar trabalhos. Segundo a iFixit, 96% das oficinas independentes que inquiriu já recusaram clientes por causa de restrições do fabricante.</li>
+            <li><b>Ambiente.</b> Um aparelho que se repara continua em uso em vez de virar lixo eletrónico, e não é preciso extrair e fabricar outro.</li>
+            <li><b>Emprego.</b> A reparação é trabalho local, que não se deslocaliza.</li>
+          </ul>
+        </section>
+        <section class="card sec">
+          <h2>Como a reparação é dificultada</h2>
+          <ul class="plain">
+            <li>Baterias coladas com cola industrial.</li>
+            <li>Parafusos com formatos próprios, para os quais é preciso uma ferramenta específica.</li>
+            <li>Peças emparelhadas por software: o ecrã ou a bateria nova dão erro ou deixam de funcionar.</li>
+            <li>Peças e manuais que só se vendem a oficinas autorizadas.</li>
+          </ul>
+          <div class="callout info"><b class="k">Ligação ao projeto</b><p>Estes fatores ajudam a explicar porque o custo e a dificuldade de uma reparação variam tanto entre aparelhos.</p></div>
+        </section>
+      </div>
+
+      <section class="card sec">
+        <h2>Perguntas e objeções comuns</h2>
+        <p class="note" style="margin:0">Os fabricantes e quem defende a reparação respondem de forma diferente. Aqui fica o lado de quem defende, que é o da iFixit, e o que se pode confirmar noutras fontes.</p>
+        <details><summary>Os aparelhos não são complicados demais para reparar?</summary><p>Muitas reparações são simples: trocar uma peça avariada por uma boa. Por isso os guias deste site começam por reparações de baixo risco, como limpar uma ventoinha ou trocar um SSD. Mesmo assim, há reparações que exigem prática e ferramentas, e os guias indicam a dificuldade de cada uma.</p></details>
+        <details><summary>Reparar é perigoso?</summary><p>O maior risco são as baterias de lítio: se estiverem inchadas ou furadas, podem incendiar-se. Por isso os guias do site não incluem baterias danificadas, e quando há risco, dizem para parar. A iFixit defende que o risco geral é pequeno e muitas vezes exagerado pelos fabricantes, mas esta é uma afirmação de quem defende a reparação.</p></details>
+        <details><summary>Perco a garantia se reparar?</summary><p>Depende do país e das regras. Nos EUA, segundo a iFixit, não pode perder só por reparar ou levar a uma oficina independente. Em Portugal, convém ler as condições da garantia e perguntar ao vendedor antes de abrir o aparelho. Se ainda estiver na garantia, normalmente compensa usá-la primeiro.</p></details>
+        <details><summary>Os meus dados ficam em risco?</summary><p>Os bloqueios de software que impedem a reparação não são os mesmos que protegem os dados, segundo a iFixit. Mesmo assim, antes de entregares um aparelho a uma oficina, faz uma cópia de segurança e apaga o que for pessoal ou termina a sessão nas contas.</p></details>
+        <details><summary>E os direitos de propriedade intelectual dos fabricantes?</summary><p>A iFixit diz que as leis do direito à reparação não os põem em causa: pedem manuais e peças, não autorizam cópias de produtos.</p></details>
+      </section>
+
+      <section class="card sec">
+        <h2>O que já mudou</h2>
+        <ul class="plain">
+          <li><b>França</b> foi dos primeiros países a exigir um índice de reparabilidade visível no ponto de venda para vários produtos. Segundo a iFixit, 1192 produtos tinham nota no primeiro ano.</li>
+          <li><b>Telemóveis e tablets na UE</b> têm, desde 20 de junho de 2025, regras de ecodesign: bateria que aguente pelo menos 800 ciclos com 80% da capacidade, peças críticas disponíveis para reparadores durante 7 anos após o fim das vendas do modelo, atualizações do sistema durante pelo menos 5 anos e uma etiqueta com classe de reparabilidade.</li>
+          <li><b>Diretiva europeia do direito à reparação (2024/1799).</b> Os Estados-Membros tinham de a transpor até 31 de julho de 2026. Entre outras coisas, prevê mais um ano de garantia depois de uma reparação, a obrigação de reparar certos produtos fora da garantia a preços razoáveis e uma plataforma europeia para encontrar reparadores.</li>
+          <li><b>Em Portugal</b>, no fim de julho de 2026, a transposição ainda não estava concluída, segundo a imprensa e organizações como a Quercus e a Zero. Antes de usares isto no relatório, confirma o estado atual.</li>
+        </ul>
+      </section>
+
+      <section class="src"><b>Fontes.</b> Os pontos sobre o movimento e os argumentos vêm da página do <a href="https://www.ifixit.com/Right-to-Repair" target="_blank" rel="noopener">movimento Right to Repair da iFixit</a>, texto sob licença Creative Commons. A iFixit defende a reparação e vende peças, por isso os números dela devem ser lidos como de uma parte interessada, e vários exemplos são dos EUA. Regras europeias: <a href="https://energy-efficient-products.ec.europa.eu/product-list/smartphones-and-tablets_en" target="_blank" rel="noopener">Comissão Europeia, telemóveis e tablets</a>. Situação em Portugal: <a href="https://observador.pt/2026/07/30/ue-ambientalistas-alertam-para-falha-na-transposicao-de-diretiva-sobre-reparacao-de-quipamentos-eletricos/" target="_blank" rel="noopener">Observador, 30 de julho de 2026</a>. Última revisão: novembro de 2026. Isto não é aconselhamento jurídico.</section>
+    </div>
+  </section>
+  <section id="v-admin" class="view" hidden>
+    <div class="inner stack">
+      <header class="ph">
+        <p class="tag">Admin</p>
+        <h1>Gerir conteúdo</h1>
+        <p class="lead" style="margin:0" id="ad-lead"></p>
+      </header>
+      <div class="chips" id="ad-tabs" role="group" aria-label="Secções do admin"></div>
+      <p class="note" id="ad-msg" style="margin:0" role="status"></p>
+      <div id="ad-body"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="inner"><span id="foot">Os preços são indicados por oficinas e não são orçamentos.</span> <a href="#admin">Admin</a></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=new Intl.NumberFormat("pt-PT",{style:"currency",currency:"EUR"});
+const pct=new Intl.NumberFormat("pt-PT",{style:"percent",maximumFractionDigits:0});
+const n1=new Intl.NumberFormat("pt-PT",{maximumFractionDigits:1});
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const fdate=iso=>{try{return new Date(iso+"T00:00:00").toLocaleDateString("pt-PT",{day:"numeric",month:"long",year:"numeric"})}catch(e){return iso}};
+const TIPOS={reutilizar:"Reutilizar",manter:"Manter",melhorar:"Melhorar",reparar:"Reparar"};
+const CATS=["Telemóvel","Portátil","Consola","Tablet","Outro"];
+const VIDA={"Telemóvel":4,"Portátil":6,"Consola":8,"Tablet":5,"Outro":5};
+const LIMITE=0.5;
+const DATA={guias:[],reparacoes:[],oficinas:[]};
+const BASE={guias:[],reparacoes:[],oficinas:[]};
+let LOCAL={imgs:{}};
+const imgSrc=p=>(LOCAL.imgs&&LOCAL.imgs[p])||p;
+let diagReady=false;
+let sample=null;
+
+/* ---------- utilitários ---------- */
+const dots=n=>{let s="";for(let i=1;i<=5;i++)s+=`<i class="${i<=n?"on":""}"></i>`;return `<span class="dots" role="img" aria-label="Dificuldade ${n} de 5">${s}</span>`};
+const DIF=["","Muito fácil","Fácil","Média","Difícil","Muito difícil"];
+const tipoTag=t=>`<span class="tipo" data-tipo="${esc(t)}">${esc(TIPOS[t]||t)}</span>`;
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:NaN};
+function aiErr(e){const c=e&&e.code;
+  if(c==="cancelled")return "";
+  if(["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(c))return "A IA não está disponível nesta vista. Podes continuar a usar a base de dados.";
+  if(c==="rate_limited")return "Houve pedidos a mais. Tenta daqui a um bocado.";
+  if(c==="session_expired")return "Volta a entrar na tua conta e tenta outra vez.";
+  return "A IA não conseguiu responder bem. Tenta outra vez."}
+const SRV={on:false,kv:false,admin:false,ai:false,token:""};
+const aiReady=()=>!!(sample||SRV.ai);
+async function aiJson(prompt,tier){
+  if(sample)return sample.json(prompt,{modelTier:tier});
+  if(SRV.ai){
+    let r;
+    try{r=await fetch("api/ai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({prompt})})}catch(e){throw {code:"upstream_error"}}
+    if(!r.ok)throw {code:r.status===429?"rate_limited":"upstream_error"};
+    let j;try{j=await r.json()}catch(e){throw {code:"upstream_error"}}
+    const t=String(j&&j.text||""),a=t.search(/[\[{]/),b=Math.max(t.lastIndexOf("]"),t.lastIndexOf("}"));
+    if(a<0||b<a)throw {code:"invalid_json"};
+    try{return JSON.parse(t.slice(a,b+1))}catch(e){throw {code:"invalid_json"}}
+  }
+  throw {code:"not_granted"};
+}
+function setAi(){const on=aiReady();$$("[data-ai]").forEach(e=>{e.hidden=!on})}
+
+/* ---------- rotas ---------- */
+const VIEWS={guias:"v-guias",diag:"v-diag",rep:"v-rep",sobre:"v-sobre",direito:"v-direito",guia:"v-guia",admin:"v-admin"};
+function route(){
+  const h=(location.hash||"").replace(/^#/,"");
+  let v="guias",arg=null;
+  if(h.indexOf("guia-")===0){v="guia";arg=h.slice(5)}
+  else if(h==="diagnostico")v="diag";
+  else if(h==="reparacoes")v="rep";
+  else if(h==="sobre")v="sobre";
+  else if(h==="direito")v="direito";
+  else if(h==="admin")v="admin";
+  Object.keys(VIEWS).forEach(k=>{$("#"+VIEWS[k]).hidden=(k!==v)});
+  $$("#nav a").forEach(a=>{const on=a.dataset.r===(v==="guia"?"guias":v);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="guia")renderGuide(arg);
+  if(v==="admin")renderAdmin();
+  window.scrollTo(0,0);
+}
+
+/* ---------- guias: lista ---------- */
+const F={tipo:"",dev:"",q:""};
+function buildFilters(){
+  const box=$("#f-tipo");
+  const opts=[["","Todos"]].concat(Object.entries(TIPOS));
+  box.innerHTML=opts.map(([k,l])=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${F.tipo===k}">${esc(l)}</button>`).join("");
+  const devs=[...new Set(DATA.guias.map(g=>g.aparelho))];
+  $("#f-dev").innerHTML='<option value="">Todos os aparelhos</option>'+devs.map(d=>`<option>${esc(d)}</option>`).join("");
+  if(F.dev&&!devs.includes(F.dev))F.dev="";
+  $("#f-dev").value=F.dev;
+}
+function renderGrid(){
+  $$("#f-tipo .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===F.tipo)));
+  const list=DATA.guias.filter(g=>{
+    if(F.tipo&&g.tipo!==F.tipo)return false;
+    if(F.dev&&g.aparelho!==F.dev)return false;
+    if(F.q&&norm(g.titulo+" "+g.resumo+" "+g.aparelho).indexOf(norm(F.q))<0)return false;
+    return true});
+  $("#g-count").textContent=list.length+(list.length===1?" guia":" guias");
+  if(!list.length){$("#grid").innerHTML='<p class="empty">Nenhum guia com estes filtros. Tenta limpar a pesquisa ou pergunta à IA mais abaixo.</p>';return}
+  $("#grid").innerHTML=list.map(g=>`<a class="gcard" href="#guia-${esc(g.id)}">
+    <div class="row" style="justify-content:space-between;align-items:center">${tipoTag(g.tipo)}<span class="pill">${esc(g.aparelho)}</span></div>
+    <h3>${esc(g.titulo)}</h3><p>${esc(g.resumo)}</p>
+    <div class="gmeta"><span>${dots(g.dificuldade)} ${esc(DIF[g.dificuldade]||"")}</span><span>${esc(g.tempo)}</span>${g.estado?`<span>${esc(g.estado)}</span>`:""}</div>
+  </a>`).join("");
+}
+
+/* ---------- guia: detalhe ---------- */
+function renderGuide(id){
+  const el=$("#v-guia");
+  const g=DATA.guias.find(x=>x.id===id);
+  if(!DATA.guias.length){el.innerHTML='<div class="inner stack"><p class="empty">A carregar o guia...</p></div>';return}
+  if(!g){el.innerHTML=`<div class="inner stack"><p class="crumb"><a href="#guias">Guias</a></p><h1>Guia não encontrado</h1><p class="lead">Este guia não existe ou mudou de endereço.</p><div><a class="btn primary" href="#guias">Ver todos os guias</a></div></div>`;return}
+  const rep=g.reparacao_id?DATA.reparacoes.find(r=>r.id===g.reparacao_id):null;
+  const ofic=rep?DATA.oficinas.find(o=>o.id===rep.oficina):null;
+  const co=(c,k)=>`<div class="callout ${esc(c.tipo)}"><b class="k">${esc(k||c.titulo)}</b><p>${esc(c.texto)}</p></div>`;
+  const stepsH=g.passos.map((p,i)=>`<li><div class="sn" aria-hidden="true">${i+1}</div><div>
+    <h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>
+    ${p.foto?`<img src="${esc(imgSrc(p.foto))}" alt="${esc(p.titulo)}" style="border-radius:5px;border:1px solid var(--line)">`:""}
+    ${p.nota?co({tipo:p.nota.tipo,texto:p.nota.texto},p.nota.tipo==="aviso"?"Atenção":"Dica"):""}
+  </div></li>`).join("");
+  el.innerHTML=`<div class="inner stack">
+    <p class="crumb" style="margin:0"><a href="#guias">Guias</a> / ${esc(g.aparelho)}</p>
+    <header>
+      <div class="row" style="align-items:center;margin-bottom:8px">${tipoTag(g.tipo)}<span class="pill">${esc(g.aparelho)}</span>${g.estado?`<span class="pill p-warn">${esc(g.estado)}</span>`:""}${g.fotos===false?'<span class="pill">Fotos próprias por adicionar</span>':""}</div>
+      <h1>${esc(g.titulo)}</h1>
+      <p class="lead" style="margin:0">${esc(g.resumo)}</p>
+      <div class="facts">
+        <div><b>Dificuldade</b>${dots(g.dificuldade)} ${esc(DIF[g.dificuldade]||"")}</div>
+        <div><b>Tempo</b>${esc(g.tempo)}</div>
+        <div><b>Custo</b>${esc(g.custo)}</div>
+        <div><b>Risco</b>${esc(g.risco)}</div>
+      </div>
+    </header>
+    ${rep?`<div class="callout info"><b class="k">Preferes mandar fazer?</b><p>Numa oficina custa ${eur.format(rep.preco)} (${esc(rep.preco_tipo.toLowerCase())}), segundo ${esc(ofic?ofic.nome:"a oficina")}. <a href="#reparacoes">Ver preços e oficinas</a> ou <a href="#diagnostico">ver se compensa</a>.</p></div>`:""}
+    <div class="two">
+      <section class="card sec"><h2>O que precisas</h2><ul class="plain">${g.precisas.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
+      <section class="sec"><h2 style="margin:0">Antes de começares</h2>${g.antes.map(c=>co(c)).join("")}</section>
+    </div>
+    <section class="card sec"><h2>Passos</h2><ol class="steps">${stepsH}</ol></section>
+    <div class="two">
+      <section class="callout stop"><b class="k">Quando parar</b><p>${esc(g.parar.intro)}</p><ul class="plain" style="margin-top:6px">${g.parar.itens.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
+      <section class="card sec"><h2>Como confirmar que funcionou</h2><ul class="plain">${g.confirmar.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
+    </div>
+    <section class="card sec"><h2>Custo e benefício</h2><p style="margin:0">${esc(g.custoBeneficio)}</p></section>
+    <section class="src"><b>Fontes e revisão.</b> ${g.fontes.map(esc).join(" ")} Última revisão: ${esc(fdate(g.revisao))}.</section>
+    <div class="row"><a class="btn" href="#guias">Voltar aos guias</a><a class="btn primary" href="#diagnostico">Ver se compensa reparar</a></div>
+  </div>`;
+}
+
+/* ---------- oficinas ---------- */
+function shopsHtml(cat){
+  let list=DATA.oficinas.slice();
+  if(cat)list.sort((a,b)=>(b.tipos.includes(cat)?1:0)-(a.tipos.includes(cat)?1:0));
+  if(!list.length)return '<p class="empty">Ainda não há oficinas na base.</p>';
+  return list.map(o=>`<div class="shop"><h3>${esc(o.nome)}</h3>
+    <p class="note" style="margin:0 0 6px">${esc(o.cidade)}${o.tipos.length?" · "+esc(o.tipos.join(", ")):" · tipos de aparelho por confirmar"}</p>
+    ${o.morada?`<p>${esc(o.morada)}</p>`:""}${o.telefone?`<p>Telefone: ${esc(o.telefone)}</p>`:""}${o.email?`<p>Email: ${esc(o.email)}</p>`:""}
+    <p style="margin-top:6px">${esc(o.nota)}</p><p><span class="pill ${o.estado==="Contribuiu com dados"?"p-good":""}">${esc(o.estado)}</span></p></div>`).join("");
+}
+
+/* ---------- diagnóstico ---------- */
+const D={fonte:"tu",dirtyVr:false,dirtyVn:false,db:null};
+function initDiag(){
+  $("#d-cat").innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join("");
+  $("#d-cat").value="Telemóvel";
+  $("#d-cat").addEventListener("change",()=>{updateFaults();setLives();calc()});
+  $("#d-avaria").addEventListener("change",()=>{onFault();calc()});
+  $("#d-idade").addEventListener("input",()=>{setLives();calc()});
+  $("#d-orc").addEventListener("input",()=>{D.fonte="tu";calc()});
+  $("#d-vr").addEventListener("input",()=>{D.dirtyVr=true;calc()});
+  $("#d-vn").addEventListener("input",()=>{D.dirtyVn=true;calc()});
+  ["d-novo","d-desc","d-aparelho"].forEach(i=>$("#"+i).addEventListener("input",calc));
+  $("#d-form").addEventListener("input",()=>{$("#d-ex").hidden=true},{once:true});
+  $("#d-form").addEventListener("submit",e=>e.preventDefault());
+  $("#d-ai-btn").addEventListener("click",askEstimate);
+  updateFaults(true);setLives();calc();diagReady=true;
+}
+function faultsFor(cat){return DATA.reparacoes.filter(r=>r.categoria===cat)}
+function updateFaults(first){
+  const cat=$("#d-cat").value,fs=faultsFor(cat),sel=$("#d-avaria");
+  sel.innerHTML=fs.map(f=>`<option value="${esc(f.id)}">${esc(f.avaria)}</option>`).join("")+'<option value="">Outra avaria (descrevo em baixo)</option>';
+  sel.value=fs.length&&!first?fs[0].id:(fs.length?fs[0].id:"");
+  if(first&&cat==="Telemóvel")sel.value="";
+  onFault();
+}
+function refreshFaults(){
+  const cat=$("#d-cat").value,fs=faultsFor(cat),sel=$("#d-avaria"),cur=sel.value;
+  sel.innerHTML=fs.map(f=>`<option value="${esc(f.id)}">${esc(f.avaria)}</option>`).join("")+'<option value="">Outra avaria (descrevo em baixo)</option>';
+  sel.value=fs.some(f=>f.id===cur)?cur:"";
+  D.db=DATA.reparacoes.find(r=>r.id===sel.value)||null;
+  if(!D.db&&D.fonte==="base")D.fonte="tu";
+  $("#d-desc-wrap").hidden=!!D.db;
+  calc();
+}
+function onFault(){
+  const id=$("#d-avaria").value,f=DATA.reparacoes.find(r=>r.id===id)||null;
+  D.db=f;
+  $("#d-desc-wrap").hidden=!!f;
+  if(f){$("#d-orc").value=f.preco;D.fonte="base"}
+  else if(D.fonte==="base"){$("#d-orc").value="";D.fonte="tu"}
+}
+function setLives(){
+  const cat=$("#d-cat").value,vida=VIDA[cat]||5,idade=Math.max(0,parseFloat($("#d-idade").value)||0);
+  if(!D.dirtyVr)$("#d-vr").value=Math.max(vida-idade,1);
+  if(!D.dirtyVn)$("#d-vn").value=vida;
+}
+function decide(ratio,save){return ratio>LIMITE?"Substituir":(save>=0?"Reparar":"Substituir")}
+function calc(){
+  const el=$("#d-res"),cat=$("#d-cat").value;
+  $("#d-onde").innerHTML=shopsHtml(cat);
+  const src=D.fonte==="base"&&D.db?`Preço da base de dados: ${esc((DATA.oficinas.find(o=>o.id===D.db.oficina)||{}).nome||"oficina")}, ${esc(fdate(D.db.data))}. ${esc(D.db.preco_tipo)}, indicado pela loja.`:(D.fonte==="ia"?"Estimativa da IA, não verificada.":"Valor introduzido por ti.");
+  $("#d-orc-src").innerHTML=src;
+  const orc=num("#d-orc"),novo=num("#d-novo"),vr=num("#d-vr"),vn=num("#d-vn");
+  if(!(orc>=0)||!(novo>0)||!(vr>0)||!(vn>0)){
+    el.innerHTML='<div class="verdict v-none"><span class="lbl">Recomendação</span><span class="big">Faltam dados</span></div><p class="note" style="margin:0">Preenche o orçamento, o preço do equivalente e as duas vidas úteis (maiores que zero).</p>';return}
+  const cr=orc/vr,cn=novo/vn,ratio=orc/novo,save=cn-cr,dec=decide(ratio,save);
+  const maxOrc=Math.max(0,Math.min(cn*vr,novo*LIMITE));
+  const why=[];
+  why.push(`Reparar custa ${eur.format(cr)} por ano e o equivalente custa ${eur.format(cn)} por ano. ${save>=0?"Reparar poupa":"Reparar custa mais"} ${eur.format(Math.abs(save))} por ano.`);
+  why.push(`O orçamento é ${pct.format(ratio)} do preço do equivalente. O limite que usamos é ${pct.format(LIMITE)}, por isso ${ratio>LIMITE?"passa do limite":"está dentro do limite"}.`);
+  if(ratio>LIMITE&&save>=0)why.push("O custo por ano até favorecia a reparação, mas um orçamento tão alto face a um novo costuma ser mau negócio.");
+  if(ratio<=LIMITE&&save<0)why.push(`Dentro do limite, mas o aparelho só dura mais ${n1.format(vr)} anos depois de reparado, por isso sai mais caro por ano.`);
+  if(D.db&&D.fonte==="base")why.push(`A oficina indica: ${D.db.indicacao.charAt(0).toLowerCase()+D.db.indicacao.slice(1)}.`);
+  const conf=D.fonte==="ia"?"Baixa":"Média";
+  const confTxt=D.fonte==="ia"?"o preço é uma estimativa da IA, sem fonte":"o preço vem de uma fonte concreta, mas o preço do equivalente e as vidas úteis são estimativas";
+  const guia=D.db&&D.db.guia?DATA.guias.find(g=>g.id===D.db.guia):null;
+  const tips=dec==="Substituir"?'<div class="callout info" style="margin-bottom:12px"><b class="k">Antes de comprares</b><p>Vê também aparelhos recondicionados. E não deites o antigo no lixo: entrega-o num ponto de recolha de resíduos eletrónicos ou vende-o para peças.</p></div>':"";
+  const guiaH=guia?`<div class="callout dica" style="margin-bottom:12px"><b class="k">Podes fazer tu</b><p>Há um guia para isto: <a href="#guia-${esc(guia.id)}">${esc(guia.titulo)}</a>.</p></div>`:"";
+  el.innerHTML=`<div class="verdict ${dec==="Reparar"?"v-good":"v-bad"}"><span class="lbl">Recomendação</span><span class="big">${dec}</span></div>
+  <div class="compare">
+    <div class="cost${cr<cn?" win":""}"><div class="k">Reparar</div><div class="n">${eur.format(cr)}/ano</div><div class="s">${eur.format(orc)} ÷ ${n1.format(vr)} anos</div></div>
+    <div class="cost${cr>=cn?" win":""}"><div class="k">Equivalente</div><div class="n">${eur.format(cn)}/ano</div><div class="s">${eur.format(novo)} ÷ ${n1.format(vn)} anos</div></div>
+  </div>
+  <div class="meter"><div class="k"><span>Orçamento face ao preço do equivalente</span><span>${pct.format(ratio)}</span></div>
+    <div class="bar2" role="img" aria-label="Rácio ${pct.format(ratio)}, limite ${pct.format(LIMITE)}"><i style="width:${Math.min(100,ratio*100)}%"></i><b style="left:${LIMITE*100}%"></b></div></div>
+  <ul class="why">${why.map(w=>`<li>${w}</li>`).join("")}</ul>
+  ${tips}${guiaH}
+  <p class="note" style="margin:0">Orçamento máximo que ainda compensa: <b>${eur.format(maxOrc)}</b>. Confiança: <span class="pill ${conf==="Baixa"?"p-warn":"p-acc"}">${conf}</span> (${confTxt}).</p>
+  <details><summary>E se o preço ou a vida útil mudarem?</summary>
+    <div class="tw" style="margin-top:8px">${sens(orc,novo,vr,cn)}</div></details>`;
+}
+function sens(orc,novo,vr,cn){
+  let a='<table><tr><th>Orçamento</th><th class="num">Valor</th><th class="num">Reparar/ano</th><th>Decisão</th></tr>';
+  [0.5,0.75,1,1.25,1.5,2].forEach(m=>{const o=orc*m,c=o/vr,d=decide(o/novo,cn-c);
+    a+=`<tr${m===1?' class="cur"':""}><td>${pct.format(m)}</td><td class="num">${eur.format(o)}</td><td class="num">${eur.format(c)}</td><td><span class="pill ${d==="Reparar"?"p-good":"p-warn"}">${d}</span></td></tr>`});
+  a+='</table><table style="margin-top:12px"><tr><th>Vida útil depois de reparar</th><th class="num">Reparar/ano</th><th>Decisão</th></tr>';
+  [0.5,1,1.5,2,3,4].forEach(v=>{const c=orc/v,d=decide(orc/novo,cn-c);
+    a+=`<tr><td>${n1.format(v)} anos</td><td class="num">${eur.format(c)}</td><td><span class="pill ${d==="Reparar"?"p-good":"p-warn"}">${d}</span></td></tr>`});
+  return a+"</table>";
+}
+let estCtl=null;
+async function askEstimate(){
+  if(!aiReady())return;
+  const out=$("#d-ai-out"),btn=$("#d-ai-btn");
+  const cat=$("#d-cat").value,ap=$("#d-aparelho").value.trim()||cat;
+  const sel=$("#d-avaria"),av=D.db?D.db.avaria:($("#d-desc").value.trim()||"avaria não especificada");
+  const idade=$("#d-idade").value||"desconhecida";
+  const prompt=`És um técnico de reparação de eletrónica em Portugal. Estima o custo de reparação numa oficina independente em Portugal, em euros, com IVA.
+Tipo de aparelho: ${cat}. Marca e modelo: ${ap}. Idade: ${idade} anos. Avaria: ${av}.
+Responde só com um objeto JSON com estes campos: orcamento_min (número), orcamento_max (número), dificuldade (inteiro de 1 a 5, sendo 5 muito difícil), da_para_fazer_em_casa (true ou false), notas (no máximo 2 frases em português de Portugal, com avisos de segurança se houver). Se não tiveres a certeza, dá a tua melhor estimativa e diz na nota que é incerta.
+Exemplo: {"orcamento_min":60,"orcamento_max":110,"dificuldade":3,"da_para_fazer_em_casa":false,"notas":"Valor típico, confirma com um orçamento."}`;
+  btn.disabled=true;out.innerHTML='<p class="note" style="margin-top:10px">A pensar...</p>';
+  try{
+    const r=await aiJson(prompt,"default");
+    const mn=Number(r&&r.orcamento_min),mx=Number(r&&r.orcamento_max);
+    if(!isFinite(mn)||!isFinite(mx)||mx<mn)throw {code:"invalid_json"};
+    const mid=Math.round(((mn+mx)/2)*100)/100,dif=Math.min(5,Math.max(1,parseInt(r.dificuldade,10)||3));
+    out.innerHTML=`<div class="sub" style="margin-top:10px"><p style="margin:0 0 4px"><span class="pill p-warn">Estimativa da IA, não verificada</span></p>
+      <p style="margin:6px 0">Entre <b>${eur.format(mn)}</b> e <b>${eur.format(mx)}</b>. Dificuldade ${dots(dif)} ${esc(DIF[dif])}. ${r.da_para_fazer_em_casa===true?"Pode dar para fazer em casa.":"Melhor deixar a um técnico."}</p>
+      ${r.notas?`<p class="note" style="margin:0 0 10px">${esc(String(r.notas).slice(0,400))}</p>`:""}
+      <button class="btn primary" id="d-ai-use" type="button">Usar ${eur.format(mid)} no cálculo</button></div>`;
+    $("#d-ai-use").addEventListener("click",()=>{$("#d-orc").value=mid;D.fonte="ia";calc()});
+  }catch(e){const m=aiErr(e);out.innerHTML=m?`<p class="note" style="margin-top:10px">${esc(m)}</p>`:""}
+  finally{btn.disabled=false}
+}
+
+/* ---------- ideias com IA ---------- */
+async function askIdeas(){
+  const dev=$("#ai-dev").value.trim().slice(0,120);
+  if(!dev||!aiReady())return;
+  const out=$("#ai-out"),btn=$("#ai-go");
+  btn.disabled=true;out.innerHTML='<p class="note" style="margin-top:10px">A pensar...</p>';
+  const prompt=`Estás a ajudar um site português sobre reutilização de aparelhos eletrónicos. O utilizador tem este aparelho antigo: "${dev}".
+Sugere 3 ou 4 ideias realistas e seguras para o reutilizar. Responde só com um array JSON de objetos com os campos: titulo (curto), descricao (1 ou 2 frases em português de Portugal), dificuldade (inteiro de 1 a 5), precisas (array de 2 a 4 itens curtos), cuidado (1 frase sobre segurança, sobretudo baterias, ou string vazia).
+Exemplo: [{"titulo":"Câmara de segurança","descricao":"Usa o aparelho como câmara Wi-Fi.","dificuldade":2,"precisas":["Carregador","Suporte"],"cuidado":"Não deixes a bateria inchada ligada à corrente."}]`;
+  try{
+    const r=await aiJson(prompt,"quick");
+    const arr=(Array.isArray(r)?r:(r&&Array.isArray(r.ideias)?r.ideias:[])).filter(x=>x&&x.titulo).slice(0,4);
+    if(!arr.length)throw {code:"invalid_json"};
+    out.innerHTML='<p class="note" style="margin:12px 0 0"><span class="pill p-warn">Sugestões da IA, sem guia verificado</span></p>'+arr.map(x=>{
+      const d=Math.min(5,Math.max(1,parseInt(x.dificuldade,10)||3));
+      return `<div class="idea"><h3>${esc(x.titulo)}</h3><p>${esc(x.descricao||"")}</p>
+        <p class="note" style="margin:4px 0 0">Dificuldade ${dots(d)} ${esc(DIF[d])}${Array.isArray(x.precisas)&&x.precisas.length?" · Precisas de: "+esc(x.precisas.slice(0,4).join(", ")):""}</p>
+        ${x.cuidado?`<p class="note" style="margin:4px 0 0">Cuidado: ${esc(x.cuidado)}</p>`:""}</div>`}).join("");
+  }catch(e){const m=aiErr(e);out.innerHTML=m?`<p class="note" style="margin-top:10px">${esc(m)}</p>`:""}
+  finally{btn.disabled=false}
+}
+
+/* ---------- reparações ---------- */
+function renderRep(){
+  const sel=$("#r-cat");
+  if(!sel.options.length){
+    sel.innerHTML='<option value="">Todos os aparelhos</option>'+CATS.map(c=>`<option value="${esc(c)}">${esc(c)} (${faultsFor(c).length})</option>`).join("");
+    sel.addEventListener("change",renderRep);
+  }
+  const cat=sel.value,rows=DATA.reparacoes.filter(r=>!cat||r.categoria===cat);
+  $("#r-count").textContent=rows.length+(rows.length===1?" preço":" preços");
+  if(!rows.length){$("#r-table").innerHTML='<tr><td class="empty">Ainda não há preços para este tipo de aparelho. A base cresce todas as semanas.</td></tr>';return}
+  $("#r-table").innerHTML='<tr><th>Aparelho</th><th>Avaria</th><th class="num">Preço</th><th>Indicação da oficina</th><th>Fonte</th></tr>'+rows.map(r=>{
+    const o=DATA.oficinas.find(x=>x.id===r.oficina);
+    return `<tr><td>${esc(r.aparelho)}</td><td>${esc(r.avaria)}${r.guia?` <a href="#guia-${esc(r.guia)}">Ver guia</a>`:""}</td><td class="num">${eur.format(r.preco)}<br><span class="hint" style="font-family:var(--sans)">${esc(r.preco_tipo)}</span></td><td>${esc(r.indicacao)}</td><td>${esc(o?o.nome:r.fonte)}<br><span class="hint">${esc(fdate(r.data))}</span></td></tr>`}).join("");
+}
+
+/* ---------- estado local (alterações por publicar) ---------- */
+const KINDS=["guias","reparacoes","oficinas"];
+const LABEL={guias:"guias",reparacoes:"preços",oficinas:"oficinas"};
+const FILE={guias:"guias.json",reparacoes:"reparacoes.json",oficinas:"oficinas.json"};
+const LKEY="rrp-admin-v1";
+const clone=o=>JSON.parse(JSON.stringify(o));
+const slug=s=>norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60);
+const today=()=>new Date().toISOString().slice(0,10);
+const lines=s=>String(s||"").split("\n").map(x=>x.trim()).filter(Boolean);
+function setPath(o,path,v){const ks=path.split(".");let t=o;for(let i=0;i<ks.length-1;i++){if(t[ks[i]]==null)t[ks[i]]={};t=t[ks[i]]}t[ks[ks.length-1]]=v}
+function loadLocal(){try{const s=localStorage.getItem(LKEY);if(s){const o=JSON.parse(s);if(o&&typeof o==="object")LOCAL=Object.assign({imgs:{}},o)}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(LOCAL));return true}catch(e){return false}}
+function applyLocal(){
+  KINDS.forEach(k=>{
+    if(LOCAL[k]&&JSON.stringify(LOCAL[k])===JSON.stringify(BASE[k]))delete LOCAL[k];
+    DATA[k]=clone(LOCAL[k]||BASE[k]);
+  });
+  if(!KINDS.some(k=>LOCAL[k]))LOCAL.imgs={};
+  if(!LOCAL.imgs)LOCAL.imgs={};
+  saveLocal();
+}
+function commit(kind,arr){
+  LOCAL[kind]=arr;
+  if(!saveLocal())AD.msg="Atenção: o browser não tem espaço para guardar estas alterações. Exporta já os ficheiros.";
+  refreshAll();
+}
+function discardLocal(){
+  LOCAL={imgs:{}};
+  try{localStorage.removeItem(LKEY)}catch(e){}
+  AD.edit=false;EDIT=null;AD.msg="Alterações locais descartadas.";
+  refreshAll();
+}
+function twoClick(btn,label,fn){
+  if(btn.dataset.armed){fn();return}
+  btn.dataset.armed="1";const old=btn.textContent;btn.textContent=label;
+  setTimeout(()=>{delete btn.dataset.armed;btn.textContent=old},3500);
+}
+function updateBanner(){
+  const ks=KINDS.filter(k=>LOCAL[k]),el=$("#pv");
+  el.hidden=!ks.length;
+  if(ks.length)el.innerHTML=`<div class="inner row"><span><b>Pré-visualização.</b> Estás a ver alterações que só existem neste browser: ${ks.map(k=>LABEL[k]).join(", ")}.</span><a class="btn" id="pv-exp" href="#admin">${SRV.token?"Publicar no site":"Exportar ficheiros"}</a><button class="btn" id="pv-x" type="button">Descartar</button></div>`;
+}
+function refreshAll(){
+  applyLocal();
+  buildFilters();renderGrid();
+  if(diagReady)refreshFaults();
+  renderRep();$("#r-shops").innerHTML=shopsHtml("");
+  const last=DATA.reparacoes.map(x=>x.data).sort().pop();
+  $("#foot").textContent="Os preços são indicados por oficinas e não são orçamentos."+(last?" Última atualização dos preços: "+fdate(last)+".":"");
+  updateBanner();
+  const h=(location.hash||"").replace(/^#/,"");
+  if(h.indexOf("guia-")===0)renderGuide(h.slice(5));
+  if(h==="admin")renderAdmin();
+}
+
+/* ---------- normalização ---------- */
+function normGuide(g,touch){
+  const o={
+    id:g.id,titulo:String(g.titulo||"").trim(),
+    tipo:TIPOS[g.tipo]?g.tipo:"reutilizar",aparelho:String(g.aparelho||"Outro").trim(),
+    dificuldade:Math.min(5,Math.max(1,parseInt(g.dificuldade,10)||3)),
+    tempo:g.tempo||"",custo:g.custo||"",risco:g.risco||"Médio",resumo:g.resumo||"",
+    estado:g.estado||"Por testar",fotos:false,revisao:touch?today():(g.revisao||today()),
+    precisas:(g.precisas||[]).map(String),
+    antes:(g.antes||[]).filter(a=>a&&a.texto).map(a=>({tipo:a.tipo==="info"?"info":"aviso",titulo:a.titulo||"",texto:String(a.texto)})),
+    passos:(g.passos||[]).filter(p=>p&&(p.titulo||p.texto)).map(p=>{
+      const q={titulo:p.titulo||"",texto:p.texto||""};
+      if(p.foto)q.foto=p.foto;
+      if(p.nota&&p.nota.tipo&&p.nota.texto)q.nota={tipo:p.nota.tipo==="aviso"?"aviso":"dica",texto:String(p.nota.texto)};
+      return q}),
+    parar:{intro:(g.parar&&g.parar.intro)||"Pára e pede ajuda se:",itens:((g.parar&&g.parar.itens)||[]).map(String)},
+    confirmar:(g.confirmar||[]).map(String),custoBeneficio:g.custoBeneficio||"",fontes:(g.fontes||[]).map(String)
+  };
+  if(g.reparacao_id)o.reparacao_id=g.reparacao_id;
+  o.fotos=o.passos.some(p=>p.foto);
+  return o;
+}
+function normItem(kind,x){
+  if(kind==="reparacoes"){
+    if(!x||!x.avaria||!isFinite(Number(x.preco)))throw new Error("Cada preço precisa de uma avaria e de um valor.");
+    const o={id:x.id||"rep-"+slug((x.aparelho||x.categoria||"")+" "+x.avaria),categoria:CATS.includes(x.categoria)?x.categoria:"Outro",aparelho:x.aparelho||x.categoria||"Aparelho",avaria:String(x.avaria),preco:Number(x.preco),preco_tipo:x.preco_tipo||"Valor indicado",indicacao:x.indicacao||"",oficina:x.oficina||"",fonte:x.fonte||"",data:x.data||today()};
+    if(x.guia)o.guia=x.guia;
+    return o;
+  }
+  if(!x||!x.nome)throw new Error("Cada oficina precisa de um nome.");
+  return {id:x.id||slug(x.nome),nome:String(x.nome),cidade:x.cidade||"",morada:x.morada||"",telefone:x.telefone||"",email:x.email||"",tipos:Array.isArray(x.tipos)?x.tipos.filter(t=>CATS.includes(t)):[],nota:x.nota||"",estado:x.estado||"Por confirmar"};
+}
+const blankGuide=()=>({id:"",titulo:"",tipo:"reutilizar",aparelho:"Telemóvel",dificuldade:2,tempo:"",custo:"",risco:"Médio",resumo:"",estado:"Por testar",precisas:[],antes:[],passos:[{titulo:"",texto:""}],parar:{intro:"Pára e pede ajuda se:",itens:[]},confirmar:[],custoBeneficio:"",fontes:[]});
+const blankItem=kind=>kind==="oficinas"
+  ?{id:"",nome:"",cidade:"",morada:"",telefone:"",email:"",tipos:[],nota:"",estado:"Por confirmar"}
+  :{id:"",categoria:"Portátil",aparelho:"Portátil",avaria:"",preco:0,preco_tipo:"Valor indicado",indicacao:"",oficina:DATA.oficinas[0]?DATA.oficinas[0].id:"",fonte:"",data:today(),guia:""};
+const TEMPLATE={id:"o-meu-guia",titulo:"Como fazer algo com um aparelho antigo",tipo:"reutilizar",aparelho:"Telemóvel",dificuldade:2,tempo:"30 min",custo:"0 a 10 €",risco:"Baixo",resumo:"Uma frase a dizer o que o guia ensina.",estado:"Por testar",precisas:["Primeira coisa","Segunda coisa"],antes:[{tipo:"aviso",titulo:"Segurança",texto:"O que a pessoa tem de saber antes de começar."}],passos:[{titulo:"Primeiro passo",texto:"O que fazer.",nota:{tipo:"dica",texto:"Uma dica opcional."}},{titulo:"Segundo passo",texto:"O que fazer a seguir."}],parar:{intro:"Pára e pede ajuda se:",itens:["Algo correr mal"]},confirmar:["Como saber que funcionou"],custoBeneficio:"Quanto poupas e que limites tem.",fontes:["De onde vem a informação."]};
+
+/* ---------- admin: interface ---------- */
+const AD={tab:"guias",edit:false,isNew:false,msg:""};
+let EDIT=null;
+function fld(path,label,val,o){o=o||{};
+  const v=Array.isArray(val)?val.join("\n"):(val==null?"":val),cls=o.full?"full":"";
+  if(o.area)return `<label class="${cls}">${esc(label)}<textarea data-k="${esc(path)}" data-ty="${o.ty||"text"}" rows="${o.rows||3}">${esc(v)}</textarea></label>`;
+  return `<label class="${cls}">${esc(label)}<input data-k="${esc(path)}" data-ty="${o.ty||"text"}" type="${o.type||"text"}"${o.step?` step="${o.step}"`:""}${o.list?` list="${o.list}"`:""} value="${esc(v)}"></label>`;
+}
+function sel(path,label,val,opts,o){o=o||{};
+  return `<label class="${o.full?"full":""}">${esc(label)}<select data-k="${esc(path)}" data-ty="${o.ty||"text"}">${opts.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(val)?" selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
+}
+function renderAdmin(){
+  const on=SRV.on,gated=on&&!SRV.token;
+  let tabs=[["guias","Guias"],["reparacoes","Preços"],["oficinas","Oficinas"],["export","Exportar"],["ia","IA"]];
+  if(on&&SRV.token)tabs=[["guias","Guias"],["reparacoes","Preços"],["oficinas","Oficinas"],["publicar","Publicar"],["ficheiros","Ficheiros"],["ia","IA"],["export","Exportar"]];
+  if(gated)tabs=[];
+  $("#ad-tabs").innerHTML=tabs.map(([k,l])=>`<button type="button" class="chip" data-tab="${k}" aria-pressed="${AD.tab===k}">${l}</button>`).join("")+(SRV.token?'<button type="button" class="chip" data-act="logout">Sair</button>':"");
+  $("#ad-lead").textContent=SRV.token?"Cria e edita guias, preços e oficinas. As alterações aparecem logo aqui e passam a todo o site quando carregares em Publicar.":(gated?"Zona reservada.":"Cria e edita guias, preços e oficinas. As alterações aparecem logo em todo o site, mas só existem neste browser até exportares os ficheiros e os copiares para o teu alojamento.");
+  const b=$("#ad-body");
+  if(gated)b.innerHTML=loginHtml();
+  else if(AD.tab==="guias")b.innerHTML=AD.edit&&EDIT?guideEditor():guideList();
+  else if(AD.tab==="reparacoes"||AD.tab==="oficinas")b.innerHTML=AD.edit&&EDIT?crudForm(AD.tab):crudList(AD.tab);
+  else if(AD.tab==="export")b.innerHTML=exportHtml();
+  else if(AD.tab==="publicar"&&SRV.token)b.innerHTML=publicarHtml();
+  else if(AD.tab==="ficheiros"&&SRV.token)b.innerHTML=ficheirosHtml();
+  else if(AD.tab==="ia"&&SRV.token)b.innerHTML=iaSrvHtml();
+  else b.innerHTML=aiHtml();
+  $("#ad-msg").textContent=AD.msg;AD.msg="";
+}
+function guideList(){
+  const rows=DATA.guias.map(g=>`<tr><td>${esc(g.titulo)}<br><span class="hint">${esc(g.id)}</span></td><td>${esc(TIPOS[g.tipo]||g.tipo)}</td><td>${esc(g.aparelho)}</td><td style="white-space:nowrap"><button class="btn" data-act="g-edit" data-id="${esc(g.id)}" type="button">Editar</button> <button class="btn" data-act="g-dup" data-id="${esc(g.id)}" type="button">Duplicar</button> <button class="btn" data-act="g-del" data-id="${esc(g.id)}" type="button">Apagar</button></td></tr>`).join("");
+  return `<div class="card sec"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Guias (${DATA.guias.length})</h2>
+    <div class="row"><button class="btn primary" data-act="g-new" type="button">Novo guia</button><label class="btn filebtn">Carregar ficheiro<input type="file" id="ad-up-g" accept=".json,application/json" hidden></label></div></div>
+    <p class="note" style="margin:0">Carrega um ficheiro .json com um guia ou uma lista de guias. Se o id já existir, o guia é substituído.</p>
+    <div class="tw"><table><tr><th>Guia</th><th>Tipo</th><th>Aparelho</th><th></th></tr>${rows||'<tr><td class="empty">Ainda não há guias.</td></tr>'}</table></div>
+    <details><summary>Modelo de ficheiro de guia</summary><pre class="code">${esc(JSON.stringify(TEMPLATE,null,2))}</pre><button class="btn" data-act="copy-tpl" type="button">Copiar modelo</button>
+    <p class="note" style="margin:8px 0 0">As fotos juntam-se no editor, passo a passo. Num ficheiro, o campo opcional foto de um passo aponta para um ficheiro da pasta img, por exemplo img/o-meu-guia-1.jpg.</p></details></div>`;
+}
+function guideEditor(){
+  const g=EDIT,rep=[["","Nenhum"]].concat(DATA.reparacoes.map(r=>[r.id,r.categoria+": "+r.avaria]));
+  const antes=g.antes.map((a,i)=>`<div class="sub rep"><div class="fields">${sel(`antes.${i}.tipo`,"Tipo",a.tipo,[["aviso","Aviso"],["info","Informação"]])}${fld(`antes.${i}.titulo`,"Título",a.titulo)}${fld(`antes.${i}.texto`,"Texto",a.texto,{full:1,area:1,rows:3})}</div><div class="row" style="margin-top:8px"><button class="btn" data-act="a-del" data-i="${i}" type="button">Remover</button></div></div>`).join("");
+  const passos=g.passos.map((p,i)=>`<div class="sub rep"><p class="tag" style="margin:0 0 8px">Passo ${i+1}</p><div class="fields">${fld(`passos.${i}.titulo`,"Título",p.titulo,{full:1})}${fld(`passos.${i}.texto`,"Texto",p.texto,{full:1,area:1,rows:3})}${sel(`passos.${i}.nota.tipo`,"Nota",(p.nota&&p.nota.tipo)||"",[["","Sem nota"],["dica","Dica"],["aviso","Atenção"]])}${fld(`passos.${i}.nota.texto`,"Texto da nota",(p.nota&&p.nota.texto)||"")}</div>
+    <div class="row" style="margin-top:8px;align-items:center">${p.foto?`<img class="thumb" src="${esc(imgSrc(p.foto))}" alt="">`:""}<label class="btn filebtn">${p.foto?"Trocar foto":"Juntar foto"}<input type="file" accept="image/*" data-foto="${i}" hidden></label>${p.foto?`<button class="btn" data-act="p-nofoto" data-i="${i}" type="button">Tirar foto</button>`:""}<button class="btn" data-act="p-up" data-i="${i}" type="button">Subir</button><button class="btn" data-act="p-down" data-i="${i}" type="button">Descer</button><button class="btn" data-act="p-del" data-i="${i}" type="button">Remover passo</button></div></div>`).join("");
+  return `<form class="card sec" id="ge" autocomplete="off">
+    <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${AD.isNew?"Novo guia":"Editar guia"}</h2><button class="btn" data-act="e-cancel" type="button">Cancelar</button></div>
+    <div class="fields">
+      ${fld("titulo","Título",g.titulo,{full:1})}
+      ${sel("tipo","Tipo",g.tipo,Object.entries(TIPOS))}
+      ${fld("aparelho","Aparelho",g.aparelho,{list:"dl-cats"})}
+      ${sel("dificuldade","Dificuldade",g.dificuldade,[1,2,3,4,5].map(n=>[n,n+" "+DIF[n]]),{ty:"num"})}
+      ${fld("tempo","Tempo",g.tempo)}
+      ${fld("custo","Custo",g.custo,{full:1})}
+      ${fld("risco","Risco",g.risco)}
+      ${sel("estado","Estado",g.estado,[["Por testar","Por testar"],["Testado","Testado"]])}
+      ${fld("resumo","Resumo",g.resumo,{full:1,area:1,rows:2})}
+      ${sel("reparacao_id","Preço de oficina ligado (opcional)",g.reparacao_id||"",rep,{full:1})}
+      ${fld("precisas","O que precisas (um por linha)",g.precisas,{full:1,area:1,rows:5,ty:"lines"})}
+    </div>
+    <datalist id="dl-cats">${CATS.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+    <h3>Antes de começares</h3>${antes}<div><button class="btn" data-act="a-add" type="button">Adicionar aviso</button></div>
+    <h3>Passos</h3>${passos}<div><button class="btn" data-act="p-add" type="button">Adicionar passo</button></div>
+    <h3>Quando parar</h3>
+    <div class="fields">${fld("parar.intro","Frase de abertura",g.parar.intro,{full:1})}${fld("parar.itens","Situações (uma por linha)",g.parar.itens,{full:1,area:1,rows:4,ty:"lines"})}
+      ${fld("confirmar","Como confirmar que funcionou (um por linha)",g.confirmar,{full:1,area:1,rows:3,ty:"lines"})}
+      ${fld("custoBeneficio","Custo e benefício",g.custoBeneficio,{full:1,area:1,rows:3})}
+      ${fld("fontes","Fontes (uma por linha)",g.fontes,{full:1,area:1,rows:3,ty:"lines"})}</div>
+    <div class="row"><button class="btn primary" data-act="g-save" type="button">Guardar guia</button><button class="btn" data-act="e-cancel" type="button">Cancelar</button></div>
+  </form>`;
+}
+const SCHEMA={
+  reparacoes:[["categoria","Tipo de aparelho","sel"],["aparelho","Aparelho","text"],["avaria","Avaria","text",1],["preco","Preço (€)","num"],["preco_tipo","Tipo de preço","sel"],["indicacao","Indicação da oficina","text",1],["oficina","Oficina","sel"],["fonte","Fonte","text"],["data","Data","date"],["guia","Guia ligado (opcional)","sel"]],
+  oficinas:[["nome","Nome","text"],["cidade","Cidade","text"],["morada","Morada","text",1],["telefone","Telefone","text"],["email","Email","text"],["tipos","Tipos de aparelho","chk",1],["nota","Nota","text",1],["estado","Estado","sel"]]
+};
+function opts(k){
+  if(k==="categoria")return CATS.map(c=>[c,c]);
+  if(k==="preco_tipo")return ["Valor indicado","Normalmente","Em média"].map(x=>[x,x]);
+  if(k==="oficina")return [["","Nenhuma"]].concat(DATA.oficinas.map(o=>[o.id,o.nome]));
+  if(k==="guia")return [["","Nenhum"]].concat(DATA.guias.map(g=>[g.id,g.titulo]));
+  if(k==="estado")return ["Contribuiu com dados","Contactada","Por confirmar","Sem resposta","Recusou"].map(x=>[x,x]);
+  return [];
+}
+function crudForm(kind){
+  const o=EDIT;
+  const f=SCHEMA[kind].map(([k,l,t,full])=>{
+    if(t==="sel")return sel(k,l,o[k]==null?"":o[k],opts(k),{full});
+    if(t==="num")return fld(k,l,o[k],{type:"number",step:"0.01",ty:"num",full});
+    if(t==="date")return fld(k,l,o[k],{type:"date",full});
+    if(t==="chk")return `<div class="full"><span class="hint">${esc(l)}</span><div class="row" style="margin-top:4px">${CATS.map(c=>`<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" style="width:auto" data-chk="${esc(c)}"${(o.tipos||[]).includes(c)?" checked":""}>${esc(c)}</label>`).join("")}</div></div>`;
+    return fld(k,l,o[k],{full});
+  }).join("");
+  return `<form class="card sec" autocomplete="off"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${AD.isNew?"Novo":"Editar"} ${kind==="oficinas"?"oficina":"preço"}</h2><button class="btn" data-act="e-cancel" type="button">Cancelar</button></div>
+    <div class="fields">${f}</div><div class="row"><button class="btn primary" data-act="c-save" type="button">Guardar</button><button class="btn" data-act="e-cancel" type="button">Cancelar</button></div></form>`;
+}
+function crudList(kind){
+  const btns=id=>`<button class="btn" data-act="c-edit" data-id="${esc(id)}" type="button">Editar</button> <button class="btn" data-act="c-del" data-id="${esc(id)}" type="button">Apagar</button>`;
+  const rep=kind==="reparacoes";
+  const head=rep?"<tr><th>Aparelho e avaria</th><th class=\"num\">Preço</th><th>Fonte</th><th></th></tr>":"<tr><th>Oficina</th><th>Estado</th><th></th></tr>";
+  const rows=(rep
+    ?DATA.reparacoes.map(r=>`<tr><td>${esc(r.categoria)}<br><span class="hint">${esc(r.avaria)}</span></td><td class="num">${eur.format(r.preco)}</td><td>${esc((DATA.oficinas.find(o=>o.id===r.oficina)||{}).nome||r.fonte||"")}<br><span class="hint">${esc(r.data)}</span></td><td style="white-space:nowrap">${btns(r.id)}</td></tr>`)
+    :DATA.oficinas.map(o=>`<tr><td>${esc(o.nome)}<br><span class="hint">${esc(o.cidade)}</span></td><td>${esc(o.estado)}</td><td style="white-space:nowrap">${btns(o.id)}</td></tr>`)).join("");
+  return `<div class="card sec"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${rep?"Preços":"Oficinas"} (${DATA[kind].length})</h2>
+    <div class="row"><button class="btn primary" data-act="c-new" type="button">${rep?"Novo preço":"Nova oficina"}</button><label class="btn filebtn">Carregar ficheiro<input type="file" id="ad-up-c" accept=".json,application/json" hidden></label></div></div>
+    <p class="note" style="margin:0">Também podes carregar um ficheiro .json com uma lista (o formato é o do ficheiro ${esc(FILE[kind])}).</p>
+    <div class="tw"><table>${head}${rows||'<tr><td class="empty">Ainda não há dados.</td></tr>'}</table></div></div>`;
+}
+function exportHtml(){
+  const imgs=new Set();DATA.guias.forEach(g=>g.passos.forEach(p=>{if(p.foto&&LOCAL.imgs&&LOCAL.imgs[p.foto])imgs.add(p.foto)}));
+  const rows=KINDS.map(k=>`<tr><td>${esc(FILE[k])}</td><td class="num">${DATA[k].length}</td><td>${LOCAL[k]?'<span class="pill p-warn">Alterado</span>':'<span class="pill">Igual ao publicado</span>'}</td><td><button class="btn" data-act="copy-json" data-k="${k}" type="button">Copiar</button></td></tr>`).join("");
+  return `<div class="card sec"><h2>Exportar ficheiros</h2>
+    <p class="note" style="margin:0">Para publicar, substitui os ficheiros da pasta <b>data</b> do teu site pelos novos${imgs.size?` e junta as ${imgs.size} fotos novas à pasta <b>img</b>`:""}. O pacote já traz tudo no sítio certo.</p>
+    <div class="tw"><table><tr><th>Ficheiro</th><th class="num">Itens</th><th>Estado</th><th></th></tr>${rows}</table></div>
+    <div class="row"><button class="btn primary" data-act="zip" type="button">Descarregar pacote (.zip)</button><button class="btn" data-act="discard" type="button">Descartar alterações locais</button></div>
+    <p class="note" style="margin:0">Quando os ficheiros publicados ficarem iguais às tuas alterações, o aviso de pré-visualização desaparece sozinho.</p></div>`;
+}
+function aiHtml(){
+  const st=sample?"ativa através do Claude. Só funciona quando abres o site dentro do Claude, com sessão iniciada.":"desligada neste momento.";
+  return `<div class="card sec"><h2>Estado da IA</h2><p style="margin:0">A IA está ${st}</p>
+    ${aiReady()?"":'<p class="note" style="margin:0">Para a ligar fora do Claude, publica o site no Cloudflare com o servidor deste projeto (ficheiro worker.js). Aí configuras os fornecedores gratuitos neste separador. Os passos estão no LEIA-ME.md. Enquanto estiver desligada, os botões de IA ficam escondidos.</p>'}
+    <p class="note" style="margin:0">Onde aparece: na página Guias (caixa Não encontras o teu aparelho) e no Diagnóstico (botão Pedir estimativa à IA).</p></div>`;
+}
+
+/* ---------- admin: ações ---------- */
+function copyText(t){
+  const done=ok=>{$("#ad-msg").textContent=ok?"Copiado para a área de transferência.":"Não consegui copiar. Seleciona o texto à mão."};
+  const fb=()=>{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();done(ok)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>done(true),fb);else fb();
+}
+function resizeImage(file,max,q){
+  max=max||1280;q=q||0.8;
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",q))};
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("img"))};
+    img.src=url;
+  });
+}
+async function addPhoto(i,file){
+  try{
+    const data=await resizeImage(file);
+    const path=`img/${EDIT.id||slug(EDIT.titulo)||"guia"}-${i+1}-${Date.now().toString(36)}.jpg`;
+    LOCAL.imgs[path]=data;
+    if(!saveLocal()){delete LOCAL.imgs[path];AD.msg="Sem espaço no browser para esta foto. Exporta os ficheiros e tenta uma foto mais pequena.";renderAdmin();return}
+    EDIT.passos[i].foto=path;renderAdmin();
+  }catch(e){AD.msg="Não consegui ler essa imagem.";renderAdmin()}
+}
+async function importFile(file,kind){
+  try{
+    let j=JSON.parse(await file.text());
+    if(!Array.isArray(j))j=[j];
+    const arr=clone(DATA[kind]);let added=0,repl=0;
+    j.forEach(x=>{
+      let item;
+      if(kind==="guias"){
+        if(!x||!x.titulo||!Array.isArray(x.passos))throw new Error("cada guia precisa de titulo e de uma lista de passos.");
+        item=normGuide(Object.assign({},x,{id:x.id||slug(x.titulo)}),false);
+      }else item=normItem(kind,x);
+      const i=arr.findIndex(y=>y.id===item.id);
+      if(i>=0){arr[i]=item;repl++}else{arr.push(item);added++}
+    });
+    AD.msg=`Importado: ${added} novos, ${repl} substituídos.`;
+    commit(kind,arr);
+  }catch(err){AD.msg="Não consegui ler o ficheiro: "+(err.message||"formato inválido")+".";renderAdmin()}
+}
+function saveGuide(){
+  const g=EDIT;
+  if(!String(g.titulo||"").trim()){AD.msg="O guia precisa de um título.";renderAdmin();return}
+  if(!g.passos.some(p=>String(p.titulo||"").trim()||String(p.texto||"").trim())){AD.msg="O guia precisa de pelo menos um passo.";renderAdmin();return}
+  let id=g.id;
+  if(AD.isNew||!id){const b=slug(g.titulo)||"guia";let n=b,k=2;while(DATA.guias.some(x=>x.id===n))n=b+"-"+k++;id=n}
+  const out=normGuide(Object.assign({},g,{id}),true),arr=clone(DATA.guias);
+  if(AD.isNew)arr.push(out);else{const ix=arr.findIndex(x=>x.id===out.id);if(ix>=0)arr[ix]=out;else arr.push(out)}
+  AD.edit=false;EDIT=null;AD.msg="Guia guardado. Já aparece em todo o site.";
+  commit("guias",arr);
+}
+function delGuide(id){
+  if(DATA.reparacoes.some(r=>r.guia===id)){const rr=clone(DATA.reparacoes);rr.forEach(r=>{if(r.guia===id)delete r.guia});LOCAL.reparacoes=rr}
+  AD.msg="Guia apagado.";commit("guias",DATA.guias.filter(g=>g.id!==id));
+}
+function saveItem(){
+  const kind=AD.tab;
+  try{
+    const item=normItem(kind,Object.assign({},EDIT,{id:AD.isNew?"":EDIT.id})),arr=clone(DATA[kind]);
+    if(AD.isNew){const b=item.id;let n=b,k=2;while(arr.some(x=>x.id===n))n=b+"-"+k++;item.id=n;arr.push(item)}
+    else{const ix=arr.findIndex(x=>x.id===EDIT.id);if(ix>=0)arr[ix]=item;else arr.push(item)}
+    AD.edit=false;EDIT=null;AD.msg="Guardado. Já aparece em todo o site.";
+    commit(kind,arr);
+  }catch(err){AD.msg=err.message;renderAdmin()}
+}
+function delItem(kind,id){
+  if(kind==="oficinas"&&DATA.reparacoes.some(r=>r.oficina===id)){const rr=clone(DATA.reparacoes);rr.forEach(r=>{if(r.oficina===id)r.oficina=""});LOCAL.reparacoes=rr}
+  AD.msg="Apagado.";commit(kind,DATA[kind].filter(x=>x.id!==id));
+}
+async function makeZip(){
+  if(!window.JSZip){AD.msg="O módulo de zip não carregou. Usa os botões Copiar em cada ficheiro.";renderAdmin();return}
+  const z=new JSZip(),used=new Set();
+  KINDS.forEach(k=>z.file("data/"+FILE[k],JSON.stringify(DATA[k],null,2)+"\n"));
+  DATA.guias.forEach(g=>g.passos.forEach(p=>{if(p.foto&&LOCAL.imgs&&LOCAL.imgs[p.foto])used.add(p.foto)}));
+  used.forEach(p=>z.file(p,LOCAL.imgs[p].split(",")[1],{base64:true}));
+  const blob=await z.generateAsync({type:"blob"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="repara-dados-"+today()+".zip";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  AD.msg="Pacote descarregado. Copia a pasta data (e a pasta img, se houver fotos) para o teu site.";renderAdmin();
+}
+function bindAdmin(){
+  const root=$("#v-admin");
+  root.addEventListener("input",e=>{
+    const t=e.target;if(!EDIT||!t.dataset||t.dataset.k==null)return;
+    let v=t.value;if(t.dataset.ty==="num")v=Number(v);else if(t.dataset.ty==="lines")v=lines(v);
+    setPath(EDIT,t.dataset.k,v);
+  });
+  root.addEventListener("change",async e=>{
+    const t=e.target;
+    if(t.dataset&&t.dataset.chk!=null&&EDIT){const s=new Set(EDIT.tipos||[]);if(t.checked)s.add(t.dataset.chk);else s.delete(t.dataset.chk);EDIT.tipos=CATS.filter(c=>s.has(c));return}
+    if(t.type==="file"&&t.files&&t.files[0]){
+      const f=t.files[0];
+      if(t.id==="ad-up-g")await importFile(f,"guias");
+      else if(t.id==="ad-up-c")await importFile(f,AD.tab);
+      else if(t.dataset.foto!=null&&EDIT)await addPhoto(+t.dataset.foto,f);
+      t.value="";
+    }
+  });
+  root.addEventListener("click",e=>{
+    const tab=e.target.closest("[data-tab]");
+    if(tab){AD.tab=tab.dataset.tab;AD.edit=false;EDIT=null;renderAdmin();return}
+    const b=e.target.closest("[data-act]");if(!b)return;
+    const a=b.dataset.act,i=b.dataset.i!=null?+b.dataset.i:-1,id=b.dataset.id;
+    switch(a){
+      case "g-new":EDIT=blankGuide();AD.edit=true;AD.isNew=true;renderAdmin();break;
+      case "g-edit":EDIT=clone(DATA.guias.find(g=>g.id===id));AD.edit=true;AD.isNew=false;renderAdmin();break;
+      case "g-dup":{const g=clone(DATA.guias.find(x=>x.id===id));let n=g.id+"-copia";while(DATA.guias.some(x=>x.id===n))n+="-2";g.id=n;g.titulo+=" (cópia)";AD.msg="Guia duplicado.";commit("guias",DATA.guias.concat([g]));break}
+      case "g-del":twoClick(b,"Confirmar",()=>delGuide(id));break;
+      case "e-cancel":AD.edit=false;EDIT=null;renderAdmin();break;
+      case "a-add":EDIT.antes.push({tipo:"aviso",titulo:"",texto:""});renderAdmin();break;
+      case "a-del":EDIT.antes.splice(i,1);renderAdmin();break;
+      case "p-add":EDIT.passos.push({titulo:"",texto:""});renderAdmin();break;
+      case "p-del":EDIT.passos.splice(i,1);renderAdmin();break;
+      case "p-up":if(i>0){const t=EDIT.passos[i];EDIT.passos[i]=EDIT.passos[i-1];EDIT.passos[i-1]=t}renderAdmin();break;
+      case "p-down":if(i<EDIT.passos.length-1){const t=EDIT.passos[i];EDIT.passos[i]=EDIT.passos[i+1];EDIT.passos[i+1]=t}renderAdmin();break;
+      case "p-nofoto":delete EDIT.passos[i].foto;renderAdmin();break;
+      case "g-save":saveGuide();break;
+      case "c-new":EDIT=blankItem(AD.tab);AD.edit=true;AD.isNew=true;renderAdmin();break;
+      case "c-edit":EDIT=clone(DATA[AD.tab].find(x=>x.id===id));AD.edit=true;AD.isNew=false;renderAdmin();break;
+      case "c-del":twoClick(b,"Confirmar",()=>delItem(AD.tab,id));break;
+      case "c-save":saveItem();break;
+      case "copy-tpl":copyText(JSON.stringify(TEMPLATE,null,2));break;
+      case "copy-json":copyText(JSON.stringify(DATA[b.dataset.k],null,2)+"\n");break;
+      case "zip":makeZip();break;
+      case "discard":twoClick(b,"Confirmar descartar",discardLocal);break;
+    }
+  });
+  $("#pv").addEventListener("click",e=>{
+    if(e.target.closest("#pv-exp")){AD.tab=SRV.token?"publicar":"export";AD.edit=false;EDIT=null}
+    const x=e.target.closest("#pv-x");if(x)twoClick(x,"Confirmar descartar",discardLocal);
+  });
+}
+
+/* ---------- servidor (Cloudflare): login, publicar, ficheiros, IA ---------- */
+const TKEY="rrp-tok";
+Object.assign(AD,{busy:false,st:null,file:null});
+async function srv(path,opt){
+  opt=opt||{};const h={};
+  if(SRV.token)h.Authorization="Bearer "+SRV.token;
+  let body=opt.body;
+  if(opt.json!==undefined){h["content-type"]="application/json";body=JSON.stringify(opt.json)}
+  const r=await fetch(path,{method:opt.method||"GET",headers:h,body,cache:"no-store"});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(r.status===401&&SRV.token){SRV.token="";AD.st=null;try{sessionStorage.removeItem(TKEY)}catch(e){}}
+  if(!r.ok)throw new Error((j&&j.erro)||"Erro "+r.status);
+  return j;
+}
+function srvInit(){
+  return fetch("api/status",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
+    if(j&&j.ok===true){SRV.on=true;SRV.kv=!!j.kv;SRV.admin=!!j.admin;SRV.ai=!!j.ai}
+  }).catch(()=>{}).then(async()=>{
+    if(!SRV.on)return;
+    let t="";try{t=sessionStorage.getItem(TKEY)||""}catch(e){}
+    if(t){SRV.token=t;try{await loadState()}catch(e){SRV.token="";try{sessionStorage.removeItem(TKEY)}catch(x){}}}
+  });
+}
+async function loadState(){AD.st=await srv("api/admin/state")}
+async function refreshStatus(){try{const r=await fetch("api/status",{cache:"no-store"});const j=await r.json();SRV.ai=!!j.ai;setAi()}catch(e){}}
+async function reloadBase(){
+  const [g,r,o]=await Promise.all(KINDS.map(k=>get("data/"+FILE[k])));
+  BASE.guias=g;BASE.reparacoes=r;BASE.oficinas=o;
+}
+function dataUrlToBlob(u){
+  const p=u.split(","),bin=atob(p[1]),a=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+  return new Blob([a],{type:"image/jpeg"});
+}
+function loginHtml(){
+  const why=!SRV.kv?"O Worker ainda não tem o KV ligado. Vê o passo do KV no LEIA-ME.":(!SRV.admin?"Falta criar o segredo ADMIN_PASSWORD no Cloudflare. Vê o LEIA-ME.":"");
+  return `<div class="card sec" style="max-width:420px"><h2>Entrar no admin</h2>
+    ${why?`<p class="note" style="margin:0"><b>${esc(why)}</b></p>`:""}
+    <label>Palavra-passe<input id="ad-pw" type="password" autocomplete="current-password"></label>
+    <div class="row"><button class="btn primary" data-act="login" type="button">Entrar</button></div>
+    <p class="note" style="margin:0">A palavra-passe é o segredo ADMIN_PASSWORD que criaste no Cloudflare.</p></div>`;
+}
+function publicarHtml(){
+  const ks=KINDS.filter(k=>LOCAL[k]);
+  const used=new Set();DATA.guias.forEach(g=>g.passos.forEach(p=>{if(p.foto&&LOCAL.imgs&&LOCAL.imgs[p.foto])used.add(p.foto)}));
+  const rows=KINDS.map(k=>`<tr><td>${esc(FILE[k])}</td><td class="num">${DATA[k].length}</td><td>${LOCAL[k]?'<span class="pill p-warn">Por publicar</span>':'<span class="pill">Igual ao site</span>'}</td></tr>`).join("");
+  return `<div class="card sec"><h2>Publicar no site</h2>
+    <p class="note" style="margin:0">Quando editas guias, preços ou oficinas, as alterações ficam primeiro só neste browser. Carrega em Publicar para as guardar no servidor, e passam a aparecer para toda a gente.</p>
+    <div class="tw"><table><tr><th>Ficheiro</th><th class="num">Itens</th><th>Estado</th></tr>${rows}</table></div>
+    <p class="note" style="margin:0">${used.size?`Vão também ${used.size} foto${used.size>1?"s":""} nova${used.size>1?"s":""}.`:"Sem fotos novas."}</p>
+    <div class="row"><button class="btn primary" data-act="publish" type="button"${ks.length&&!AD.busy?"":" disabled"}>${AD.busy?"A publicar...":"Publicar no site"}</button><button class="btn" data-act="discard" type="button">Descartar alterações locais</button></div></div>`;
+}
+async function publish(){
+  const ks=KINDS.filter(k=>LOCAL[k]);
+  if(!ks.length||AD.busy)return;
+  AD.busy=true;renderAdmin();
+  try{
+    const used=new Set();DATA.guias.forEach(g=>g.passos.forEach(p=>{if(p.foto&&LOCAL.imgs&&LOCAL.imgs[p.foto])used.add(p.foto)}));
+    for(const path of used)await srv("api/admin/img?name="+encodeURIComponent(path.replace(/^img\//,"")),{method:"PUT",body:dataUrlToBlob(LOCAL.imgs[path])});
+    for(const k of ks)await srv("api/admin/file?name="+k,{method:"PUT",body:JSON.stringify(DATA[k],null,2)+"\n"});
+    await reloadBase();
+    LOCAL={imgs:{}};saveLocal();
+    await loadState();
+    AD.msg="Publicado. Já está no site para toda a gente.";
+  }catch(e){AD.msg="Não consegui publicar: "+e.message+" As tuas alterações continuam guardadas neste browser."}
+  AD.busy=false;refreshAll();
+}
+async function openFile(name){
+  AD.file={name,text:"",custom:false,loaded:false};renderAdmin();
+  try{const j=await srv("api/admin/file?name="+name);AD.file={name,text:j.text,custom:j.custom,loaded:true}}
+  catch(e){AD.msg=e.message;AD.file=null}
+  renderAdmin();
+}
+function ficheirosHtml(){
+  const f=AD.file,imgs=(AD.st&&AD.st.imgs)||[];
+  const sel=FILES_ORDER.map(k=>`<button type="button" class="chip" data-act="f-open" data-id="${k}" aria-pressed="${!!f&&f.name===k}">${esc(FILE[k])}${AD.st&&AD.st.files[k]?" (alterado)":""}</button>`).join("");
+  const ed=f?(f.loaded?`<textarea id="ad-ftxt" rows="20" spellcheck="false" style="font-family:var(--mono);font-size:.8rem">${esc(f.text)}</textarea>
+    <div class="row"><button class="btn primary" data-act="f-save" type="button">Guardar no servidor</button><button class="btn" data-act="f-reset" type="button"${f.custom?"":" disabled"}>Repor o ficheiro original</button></div>`:'<p class="note" style="margin:0">A carregar...</p>'):'<p class="note" style="margin:0">Escolhe um ficheiro para ver e editar o conteúdo.</p>';
+  const im=imgs.length?`<div class="tw"><table><tr><th>Foto</th><th></th></tr>${imgs.map(n=>`<tr><td><a href="img/${esc(n)}" target="_blank" rel="noopener">${esc(n)}</a></td><td><button class="btn" data-act="img-del" data-id="${esc(n)}" type="button">Apagar</button></td></tr>`).join("")}</table></div>`:'<p class="note" style="margin:0">Ainda não há fotos no servidor.</p>';
+  return `<div class="card sec"><h2>Ficheiros de dados</h2>
+    <p class="note" style="margin:0">Edição direta do conteúdo que o site usa. O servidor valida o formato antes de guardar. Se algo correr mal, Repor volta ao ficheiro que foi publicado com o site.</p>
+    <div class="chips">${sel}</div>${ed}</div>
+    <div class="card sec"><h2>Fotos no servidor (${imgs.length})</h2>${im}</div>`;
+}
+const FILES_ORDER=["guias","reparacoes","oficinas"];
+const PHINT={
+  "workers-ai":"Já vem com a tua conta Cloudflare, sem chave. Cerca de 10 000 neurons por dia grátis, que dão para dezenas a poucas centenas de respostas.",
+  "gemini":"Chave grátis em aistudio.google.com/apikey, sem cartão. Os limites aparecem na tua conta. Na camada grátis a Google pode usar o texto enviado para melhorar os produtos.",
+  "groq":"Chave grátis em console.groq.com/keys. Limites por minuto e por dia que podes ver na conta (na altura da pesquisa, cerca de 1000 pedidos por dia).",
+  "openrouter":"Chave em openrouter.ai/keys. Usa só modelos com :free no nome. Os limites grátis são baixos (cerca de 50 pedidos por dia, confirma na conta).",
+  "custom":"Qualquer serviço compatível com a API da OpenAI (Mistral, Together, etc.). Escreve o endereço, por exemplo https://api.exemplo.com/v1, o modelo e a chave."
+};
+function iaSrvHtml(){
+  const st=AD.st;if(!st)return '<div class="card"><p class="note" style="margin:0">A carregar...</p></div>';
+  const c=st.config;
+  const cards=c.providers.map((p,i)=>{
+    const key=p.tipo==="workers-ai"?"":`<label class="full">Chave da API <span class="hint">${st.keys[p.id]?"guardada ("+esc(st.keys[p.id])+"). Escreve outra para a trocar.":"ainda não guardada"}</span><span class="row" style="flex-wrap:nowrap"><input type="password" id="k-${esc(p.id)}" autocomplete="off" placeholder="${st.keys[p.id]?"(deixa vazio para manter)":"cola aqui a chave"}"><button class="btn" data-act="key-save" data-id="${esc(p.id)}" type="button">Guardar chave</button>${st.keys[p.id]?`<button class="btn" data-act="key-del" data-id="${esc(p.id)}" type="button">Apagar</button>`:""}</span></label>`;
+    const url=p.tipo==="openai"?`<label class="full">Endereço da API<input data-pi="${i}" data-pf="url" value="${esc(p.url||"")}" placeholder="https://..."></label>`:"";
+    const nome=p.id==="custom"?`<label>Nome<input data-pi="${i}" data-pf="nome" value="${esc(p.nome)}"></label>`:"";
+    return `<div class="sub rep"><div class="row" style="justify-content:space-between;align-items:center"><label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-weight:600"><input type="checkbox" style="width:auto" data-pi="${i}" data-pf="ativo"${p.ativo?" checked":""}> ${i+1}. ${esc(p.nome)}</label>
+      <span class="row"><button class="btn" data-act="p-up2" data-i="${i}" type="button"${i?"":" disabled"} aria-label="Subir">↑</button><button class="btn" data-act="p-down2" data-i="${i}" type="button"${i<c.providers.length-1?"":" disabled"} aria-label="Descer">↓</button><button class="btn" data-act="ai-test" data-id="${esc(p.id)}" type="button">Testar</button></span></div>
+      <p class="note" style="margin:6px 0 10px">${esc(PHINT[p.id]||"")}</p>
+      <div class="fields">${nome}<label class="${p.id==="custom"?"":"full"}">Modelo<input data-pi="${i}" data-pf="modelo" value="${esc(p.modelo)}" placeholder="nome do modelo"></label>${url}${key}</div>
+      <p class="note" id="t-${esc(p.id)}" style="margin:8px 0 0" role="status"></p></div>`;
+  }).join("");
+  return `<div class="card sec"><h2>IA do site</h2>
+    <p class="note" style="margin:0">Ligada a ${st.hasAiBinding?"Workers AI":"nada da Cloudflare (falta a ligação AI, ver LEIA-ME)"}. O site tenta os fornecedores marcados por ordem, e passa ao seguinte se um falhar ou se acabaram os pedidos grátis dele. As chaves ficam guardadas no servidor e nunca voltam para o browser.</p>
+    <label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" style="width:auto" data-gf="aiEnabled"${c.aiEnabled?" checked":""}> IA ligada</label>
+    <div class="fields">
+      <label>Pedidos por pessoa e por dia<input type="number" data-gf="limits.perIpDay" value="${c.limits.perIpDay}"></label>
+      <label>Pedidos no total por dia<input type="number" data-gf="limits.globalDay" value="${c.limits.globalDay}"></label>
+      <label>Tamanho máximo da resposta (tokens)<input type="number" data-gf="limits.maxTokens" value="${c.limits.maxTokens}"></label>
+    </div>
+    <p class="note" style="margin:0">Hoje (${esc(st.usage.dia)}) já foram feitos ${st.usage.global} pedidos. Cada pedido gasta 2 escritas das 1000 escritas diárias grátis do KV, por isso mais de uns 400 pedidos por dia não são possíveis.</p></div>
+    ${cards}
+    <div class="row"><button class="btn primary" data-act="cfg-save" type="button">Guardar configuração</button></div>`;
+}
+function setGf(path,v){const c=AD.st.config;const ks=path.split(".");let t=c;for(let i=0;i<ks.length-1;i++)t=t[ks[i]];t[ks[ks.length-1]]=v}
+async function saveCfg(){
+  const r=await srv("api/admin/config",{method:"PUT",json:AD.st.config});
+  AD.st.config=r.config;await refreshStatus();
+}
+function bindServer(){
+  const root=$("#v-admin");
+  root.addEventListener("input",e=>{
+    const t=e.target;if(!AD.st)return;
+    if(t.id==="ad-ftxt"&&AD.file){AD.file.text=t.value;return}
+    if(t.dataset.pi!=null)AD.st.config.providers[+t.dataset.pi][t.dataset.pf]=t.type==="checkbox"?t.checked:t.value;
+    else if(t.dataset.gf)setGf(t.dataset.gf,t.type==="checkbox"?t.checked:Number(t.value));
+  });
+  root.addEventListener("change",e=>{
+    const t=e.target;if(!AD.st)return;
+    if(t.dataset.pi!=null&&t.type==="checkbox")AD.st.config.providers[+t.dataset.pi][t.dataset.pf]=t.checked;
+    else if(t.dataset.gf&&t.type==="checkbox")setGf(t.dataset.gf,t.checked);
+  });
+  root.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ad-pw"){e.preventDefault();doLogin()}});
+  root.addEventListener("click",async e=>{
+    const tab=e.target.closest("[data-tab]");
+    if(tab&&SRV.token){
+      const k=tab.dataset.tab;
+      if(["ia","ficheiros","publicar"].includes(k)){try{await loadState()}catch(x){AD.msg=x.message}}
+      if(k==="ficheiros"&&!AD.file)AD.file=null;
+      renderAdmin();return;
+    }
+    const b=e.target.closest("[data-act]");if(!b)return;
+    const a=b.dataset.act,id=b.dataset.id,i=b.dataset.i!=null?+b.dataset.i:-1;
+    try{
+      switch(a){
+        case "login":await doLogin();break;
+        case "logout":SRV.token="";AD.st=null;AD.file=null;try{sessionStorage.removeItem(TKEY)}catch(x){}AD.msg="Sessão terminada.";renderAdmin();break;
+        case "publish":await publish();break;
+        case "f-open":await openFile(id);break;
+        case "f-save":{
+          const f=AD.file;let ok=true;
+          try{JSON.parse(f.text)}catch(x){ok=false;AD.msg="JSON inválido: "+x.message;renderAdmin()}
+          if(!ok)break;
+          await srv("api/admin/file?name="+f.name,{method:"PUT",body:f.text});
+          delete LOCAL[f.name];saveLocal();
+          await reloadBase();await loadState();f.custom=true;
+          AD.msg="Guardado no servidor. O site já usa este ficheiro.";refreshAll();break}
+        case "f-reset":twoClick(b,"Confirmar repor",async()=>{
+          try{await srv("api/admin/file?name="+AD.file.name,{method:"DELETE"});delete LOCAL[AD.file.name];saveLocal();await reloadBase();await loadState();
+            const n=AD.file.name;refreshAll();await openFile(n);AD.msg="Ficheiro reposto.";renderAdmin()}catch(x){AD.msg=x.message;renderAdmin()}});break;
+        case "img-del":twoClick(b,"Confirmar",async()=>{
+          try{await srv("api/admin/img?name="+encodeURIComponent(id),{method:"DELETE"});await loadState();AD.msg="Foto apagada.";renderAdmin()}catch(x){AD.msg=x.message;renderAdmin()}});break;
+        case "p-up2":if(i>0){const p=AD.st.config.providers;const t=p[i];p[i]=p[i-1];p[i-1]=t}renderAdmin();break;
+        case "p-down2":{const p=AD.st.config.providers;if(i<p.length-1){const t=p[i];p[i]=p[i+1];p[i+1]=t}renderAdmin();break}
+        case "cfg-save":await saveCfg();AD.msg="Configuração guardada.";renderAdmin();break;
+        case "key-save":{
+          const el=$("#k-"+id),v=el?el.value.trim():"";
+          if(!v){AD.msg="Cola primeiro a chave.";renderAdmin();break}
+          await srv("api/admin/key",{method:"PUT",json:{id,key:v}});await loadState();await refreshStatus();AD.msg="Chave guardada no servidor.";renderAdmin();break}
+        case "key-del":await srv("api/admin/key",{method:"PUT",json:{id,key:""}});await loadState();await refreshStatus();AD.msg="Chave apagada.";renderAdmin();break;
+        case "ai-test":{
+          const out=$("#t-"+id);if(out)out.textContent="A testar...";
+          await saveCfg();
+          const r=await srv("api/admin/ai-test",{method:"POST",json:{id}});
+          renderAdmin();const o2=$("#t-"+id);
+          if(o2)o2.textContent=r.ok?"Funciona. Resposta: "+r.texto:"Falhou: "+r.erro;break}
+      }
+    }catch(x){AD.msg=x.message;AD.busy=false;renderAdmin()}
+  });
+}
+async function doLogin(){
+  const el=$("#ad-pw");if(!el)return;
+  try{
+    const j=await srv("api/login",{method:"POST",json:{password:el.value}});
+    SRV.token=j.token;try{sessionStorage.setItem(TKEY,j.token)}catch(e){}
+    await loadState();AD.tab="guias";AD.msg="Sessão iniciada.";
+  }catch(e){AD.msg=e.message}
+  renderAdmin();
+}
+
+/* ---------- arranque ---------- */
+function bindList(){
+  $("#f-tipo").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;F.tipo=b.dataset.v;renderGrid()});
+  $("#f-dev").addEventListener("change",e=>{F.dev=e.target.value;renderGrid()});
+  $("#f-q").addEventListener("input",e=>{F.q=e.target.value.trim();renderGrid()});
+  $("#cta-old").addEventListener("click",()=>{F.tipo="reutilizar";renderGrid();$("#toolbar").scrollIntoView({behavior:"smooth",block:"start"})});
+  $("#ai-go").addEventListener("click",askIdeas);
+  $("#ai-dev").addEventListener("keydown",e=>{if(e.key==="Enter")askIdeas()});
+}
+function get(u){return fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(u);return r.json()})}
+function start(){
+  bindList();bindAdmin();bindServer();setAi();
+  srvInit().then(()=>{setAi();return Promise.all([get("data/guias.json"),get("data/reparacoes.json"),get("data/oficinas.json")])}).then(([g,r,o])=>{
+    BASE.guias=g;BASE.reparacoes=r;BASE.oficinas=o;
+    loadLocal();applyLocal();
+    buildFilters();renderGrid();initDiag();
+    refreshAll();route();
+  }).catch(()=>{
+    $("#grid").innerHTML='<p class="empty">Não consegui carregar os dados do site. Recarrega a página.</p>';
+  });
+  window.addEventListener("hashchange",route);
+  route();
+  try{
+    if(window.claude&&window.claude.use){
+      window.claude.use("sample").then(s=>{sample=s;setAi()}).catch(()=>{});
+    }
+  }catch(e){}
+}
+start();
+})();
+</script>
+</body>
+</html>
