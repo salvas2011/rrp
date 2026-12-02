@@ -1,0 +1,24 @@
+[
+  {
+    "id": "mediatronik",
+    "nome": "Mediatronik",
+    "cidade": "Loures",
+    "morada": "Rua 11 de Maio, N.º 6, Loja 2, 2670-458 Loures",
+    "telefone": "219 881 176",
+    "email": "info@mediatronik.net",
+    "tipos": ["Portátil", "Consola"],
+    "nota": "Enviou os preços das reparações mais usuais para este projeto.",
+    "estado": "Contribuiu com dados"
+  },
+  {
+    "id": "fixfone",
+    "nome": "FixFone",
+    "cidade": "Infantado, Loures",
+    "morada": "",
+    "telefone": "915 858 598",
+    "email": "",
+    "tipos": [],
+    "nota": "Reparação multimarca. Ainda sem preços na base de dados.",
+    "estado": "Por confirmar"
+  }
+]
