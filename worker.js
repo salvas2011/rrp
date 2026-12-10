@@ -215,7 +215,7 @@ async function api(request, env, url) {
   if (!env.CONTENT) return fail("O KV não está ligado ao Worker (ver LEIA-ME).", 503);
 
   if (route === "/api/login" && method === "POST") {
-    if (!env.ADMIN_PASSWORD) return fail("Falta criar o segredo ADMIN_PASSWORD no Cloudflare.", 503);
+    if (!env.ADMIN_PASSWORD) return fail("Admin Zone.", 503);
     const ip = clientIp(request);
     const lk = "rl:login:" + ip + ":" + new Date().toISOString().slice(0, 13);
     if ((await count(env, lk)) >= 8) return fail("Demasiadas tentativas. Tenta daqui a uma hora.", 429);
