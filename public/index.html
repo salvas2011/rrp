@@ -195,6 +195,17 @@ pre.code{background:var(--soft);border-radius:5px;padding:12px;overflow-x:auto;f
 .foot img{width:22px;height:22px;border-radius:6px}
 .cover-ed{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .cover-ed .thumb{width:120px;height:68px}
+.tipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.tipo-card{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-top:4px solid var(--dot,var(--muted));border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none;min-width:0}
+.tipo-card:hover{border-color:var(--dot,var(--accent))}
+.tipo-card h3{margin:0;font-size:1.1rem}
+.tipo-card p{margin:0;color:var(--muted);font-size:.9rem}
+.tipo-card small{margin-top:6px;font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.tool{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none;min-width:0}
+.tool:hover{border-color:var(--accent)}
+.tool h3{margin:0 0 2px;font-size:1rem}
+.tool p{margin:0;color:var(--muted);font-size:.88rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -209,7 +220,7 @@ pre.code{background:var(--soft);border-radius:5px;padding:12px;overflow-x:auto;f
     <nav class="nav" id="nav" aria-label="Secções">
       <a href="#inicio" data-r="inicio">Início</a>
       <a href="#guias" data-r="guias">Guias</a>
-      <a href="#diagnostico" data-r="diag">Diagnóstico</a>
+      <a href="#diagnostico" data-r="diag">Calculadora</a>
       <a href="#reparacoes" data-r="rep">Reparações</a>
       <a href="#direito" data-r="direito">Direito à reparação</a>
       <a href="#sobre" data-r="sobre">Sobre</a>
@@ -225,10 +236,10 @@ pre.code{background:var(--soft);border-radius:5px;padding:12px;overflow-x:auto;f
         <div>
           <img class="hh-logo" src="/logo-icon.svg" alt="Logótipo Repara, Reutiliza, Prolonga" width="60" height="60">
           <p class="tag">Repara, Reutiliza, Prolonga</p>
-          <h1>Antes de deitares fora, vê se ainda compensa arranjar</h1>
-          <p class="lead">Guias passo a passo para dar mais vida a telemóveis e portáteis, e uma ferramenta que compara o custo por ano de reparar com o de comprar outro.</p>
+          <h1>Guias para reparar, melhorar e reutilizar os teus aparelhos</h1>
+          <p class="lead">Passo a passo, com os riscos e os avisos bem claros, para telemóveis e portáteis. Antes de deitares fora, vê o que ainda dá para fazer.</p>
           <div class="row">
-            <a class="btn primary big" href="#diagnostico">O meu aparelho avariou</a>
+            <a class="btn primary big" href="#guias">Ver os guias</a>
             <a class="btn big" href="#guias" id="cta-old">Tenho um aparelho antigo</a>
           </div>
         </div>
@@ -240,22 +251,21 @@ pre.code{background:var(--soft);border-radius:5px;padding:12px;overflow-x:auto;f
       </div>
     </div>
     <div class="inner stack">
-      <div class="facts" id="h-stats" aria-label="O site em números"></div>
       <section>
-        <h2>Como funciona</h2>
-        <div class="steps3">
-          <a class="card hstep" href="#diagnostico"><span class="n">1</span><h3>Diz o que tens</h3><p>Escolhe o aparelho e a avaria. Quando há preços de oficinas reais, o site usa-os.</p></a>
-          <a class="card hstep" href="#diagnostico"><span class="n">2</span><h3>Vê o custo por ano</h3><p>Compara reparar com comprar outro e mostra o quão fiável é o resultado.</p></a>
-          <a class="card hstep" href="#guias"><span class="n">3</span><h3>Faz ou reutiliza</h3><p>Segue um guia passo a passo, ou dá uma segunda vida ao aparelho antigo.</p></a>
-        </div>
+        <h2>O que queres fazer?</h2>
+        <div class="tipos" id="h-tipos"></div>
       </section>
       <section>
         <div class="row spread"><h2>Para começar</h2><a href="#guias">Ver todos os guias</a></div>
         <div id="h-feat" class="grid3"></div>
       </section>
-      <section class="card hlaw">
-        <div><h2>Reparar também é uma questão de direitos</h2><p>Peças, manuais e software bloqueado decidem se uma reparação é possível e quanto custa. Vê o que mudou na Europa.</p></div>
-        <a class="btn" href="#direito">Direito à reparação</a>
+      <section>
+        <h2>Ferramentas e recursos</h2>
+        <div class="tools">
+          <a class="tool" href="#diagnostico"><h3>Calculadora</h3><p>Compara o custo por ano de reparar com o de comprar outro.</p></a>
+          <a class="tool" href="#reparacoes"><h3>Preços de reparação</h3><p>Valores indicados por oficinas, com a fonte e a data.</p></a>
+          <a class="tool" href="#direito"><h3>Direito à reparação</h3><p>Porque é que reparar nem sempre é fácil e o que está a mudar.</p></a>
+        </div>
       </section>
     </div>
   </section>
@@ -293,9 +303,9 @@ pre.code{background:var(--soft);border-radius:5px;padding:12px;overflow-x:auto;f
   <section id="v-diag" class="view" hidden>
     <div class="inner stack">
       <header class="ph">
-        <p class="tag">Diagnóstico</p>
+        <p class="tag">Calculadora</p>
         <h1>Compensa reparar?</h1>
-        <p class="lead" style="margin:0">Escolhe o aparelho e a avaria. Vês o preço, onde reparar e se compensa mais reparar ou comprar outro.</p>
+        <p class="lead" style="margin:0">Uma ferramenta que responde à pergunta do projeto. Escolhe o aparelho e a avaria e vês o preço, onde reparar e se compensa mais reparar ou comprar outro.</p>
       </header>
       <div class="two">
         <form class="card" id="d-form" autocomplete="off">
@@ -374,6 +384,10 @@ pre.code{background:var(--soft);border-radius:5px;padding:12px;overflow-x:auto;f
         <h1>Como isto funciona</h1>
       </header>
       <div class="two">
+        <section class="card sec">
+          <h2>A pergunta do projeto</h2>
+          <p style="margin:0">Quando compensa reparar um aparelho e quando é melhor substituí-lo? Os guias mostram como reparar, melhorar e reutilizar. A calculadora é a ferramenta que ajuda a responder a esta pergunta quando a decisão envolve dinheiro.</p>
+        </section>
         <section class="card sec">
           <h2>O projeto</h2>
           <p style="margin:0">É um projeto escolar sobre o desperdício eletrónico. A ideia é mostrar que um aparelho avariado ou antigo nem sempre tem de ir para o lixo: muitas vezes dá para reparar, melhorar, manter ou dar-lhe outro uso.</p>
@@ -582,11 +596,17 @@ function gcardHtml(g){
     </div>
   </a>`;
 }
+const TIPO_TXT={
+  reparar:["Reparar","Resolver uma avaria, como um portátil que aquece e se desliga."],
+  melhorar:["Melhorar","Dar mais fôlego a um aparelho lento, com mais memória ou um SSD."],
+  manter:["Manter","Cuidar do aparelho e libertar espaço para durar mais tempo."],
+  reutilizar:["Reutilizar","Dar outro uso a um aparelho antigo, como câmara ou leitor de música."]};
 function renderHome(){
-  const st=$("#h-stats");if(!st)return;
-  const cell=(l,n)=>`<div><b>${l}</b><span class="stat">${n}</span></div>`;
-  st.innerHTML=cell("Guias",DATA.guias.length)+cell("Preços de reparação",DATA.reparacoes.length)+cell("Oficinas",DATA.oficinas.length)+cell("Custo de usar","0 €");
-  const feat=DATA.guias.slice().sort((a,b)=>(a.dificuldade-b.dificuldade)||0).slice(0,3);
+  const t=$("#h-tipos");if(!t)return;
+  t.innerHTML=Object.keys(TIPO_TXT).filter(k=>DATA.guias.some(g=>g.tipo===k)).map(k=>{
+    const n=DATA.guias.filter(g=>g.tipo===k).length;
+    return `<a class="tipo-card" href="#guias" data-tipo="${k}" data-v="${k}"><h3>${TIPO_TXT[k][0]}</h3><p>${TIPO_TXT[k][1]}</p><small>${n} ${n===1?"guia":"guias"}</small></a>`}).join("");
+  const feat=DATA.guias.slice().sort((a,b)=>(a.dificuldade-b.dificuldade)||0).slice(0,6);
   $("#h-feat").innerHTML=feat.length?feat.map(gcardHtml).join(""):'<p class="empty">A carregar os guias...</p>';
 }
 
@@ -632,7 +652,7 @@ function renderGuide(id){
     <section class="card sec"><h2>Custo e benefício</h2><p style="margin:0">${esc(g.custoBeneficio)}</p></section>
     <section class="src"><b>Fontes e revisão.</b> ${g.fontes.map(esc).join(" ")} Última revisão: ${esc(fdate(g.revisao))}.</section>
     <nav class="gnav" aria-label="Navegação entre guias">
-      <div class="row"><a class="btn big" href="#guias">← Voltar aos guias</a><a class="btn primary big" href="#diagnostico">Ver se compensa reparar</a></div>
+      <div class="row"><a class="btn big" href="#guias">← Voltar aos guias</a><a class="btn big" href="#diagnostico">Ver na calculadora se compensa</a></div>
       ${(prevG||nextG)?`<div class="pn">${prevG?`<a href="#guia-${esc(prevG.id)}"><small>← Guia anterior</small><span>${esc(prevG.titulo)}</span></a>`:"<span></span>"}${nextG?`<a class="next" href="#guia-${esc(nextG.id)}"><small>Guia seguinte →</small><span>${esc(nextG.titulo)}</span></a>`:"<span></span>"}</div>`:""}
     </nav>
   </div>`;
@@ -1356,6 +1376,7 @@ function bindList(){
   $("#f-dev").addEventListener("change",e=>{F.dev=e.target.value;renderGrid()});
   $("#f-q").addEventListener("input",e=>{F.q=e.target.value.trim();renderGrid()});
   $("#cta-old").addEventListener("click",()=>{F.tipo="reutilizar";renderGrid()});
+  $("#h-tipos").addEventListener("click",e=>{const a=e.target.closest("[data-tipo]");if(!a)return;F.tipo=a.dataset.tipo;renderGrid()});
   $("#ai-go").addEventListener("click",askIdeas);
   $("#ai-dev").addEventListener("keydown",e=>{if(e.key==="Enter")askIdeas()});
 }
