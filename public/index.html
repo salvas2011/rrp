@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Repara, Reutiliza, Prolonga</title>
+<meta name="description" content="Guias passo a passo e uma ferramenta para decidir se compensa reparar, reutilizar ou substituir um aparelho.">
+<meta name="theme-color" content="#0E7A53">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Repara">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: plataforma de oficina em tema claro. Barra fixa no topo, guias em grelha, guia no formato passo a passo, diagnóstico com formulário e resultado lado a lado. */
@@ -140,6 +147,54 @@ textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 pre.code{background:var(--soft);border-radius:5px;padding:12px;overflow-x:auto;font-family:var(--mono);font-size:.78rem;margin:8px 0}
 .filebtn{display:inline-block;flex-direction:row;color:var(--ink);font-size:.92rem;cursor:pointer}
 .foot a{color:var(--muted)}
+
+.brandrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand img{width:34px;height:34px;display:block;border-radius:9px;flex:none}
+.backbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px 7px 10px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:.9rem;white-space:nowrap}
+.backbtn:hover{filter:brightness(1.25)}
+.backbtn svg{width:18px;height:18px;flex:none}
+.btn.big{padding:12px 20px;font-size:1rem}
+.home-hero{padding-block:40px 44px;background:linear-gradient(180deg,#FFFFFF 0%,#F5F7F6 100%)}
+.hh{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
+.home-hero h1{font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.1}
+.hh-logo{display:block;width:60px;height:60px;border-radius:15px;margin-bottom:16px}
+.hh-art{position:relative;height:370px}
+.hh-art img{position:absolute;width:64%;border-radius:12px;border:1px solid var(--line);box-shadow:0 12px 32px rgba(20,32,28,.14);background:#fff}
+.hh-art img:nth-child(1){top:0;left:2%;transform:rotate(-4deg)}
+.hh-art img:nth-child(2){top:100px;right:0;transform:rotate(3deg)}
+.hh-art img:nth-child(3){top:210px;left:10%;transform:rotate(-1.5deg)}
+@media (max-width:720px){.hh{grid-template-columns:minmax(0,1fr)}.hh-art{display:none}}
+.stat{display:block;font-size:1.7rem;font-weight:600;line-height:1.2}
+.spread{justify-content:space-between;align-items:baseline}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.hstep{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.hstep:hover{border-color:var(--accent)}
+.hstep .n{font-family:var(--mono);font-size:1.5rem;color:var(--accent);line-height:1}
+.hstep p{margin:0;color:var(--muted);font-size:.92rem}
+.hlaw{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-color:var(--ink)}
+.hlaw h2{color:#fff;margin:0 0 4px}.hlaw p{margin:0;color:#C9D6D0;max-width:60ch}
+.hlaw .btn{background:#fff;border-color:#fff;color:var(--ink)}
+.gcard{padding:0;overflow:hidden;gap:0}
+.gcover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line);background:var(--soft)}
+.gbody{display:flex;flex-direction:column;gap:8px;padding:16px;flex:1;min-width:0}
+.gfig{margin:0}
+.gfig img{display:block;width:100%;max-height:420px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--soft)}
+.sfig{margin:10px 0 0}
+.sfig img{display:block;width:100%;max-width:640px;height:auto;border-radius:8px;border:1px solid var(--line);background:var(--soft)}
+.sfig figcaption{font-size:.82rem;color:var(--muted);margin-top:6px}
+.gnav{display:flex;flex-direction:column;gap:12px}
+.gnav .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.gnav .pn{grid-template-columns:minmax(0,1fr)}}
+.gnav .pn a{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--surface);color:var(--ink);text-decoration:none;min-width:0}
+.gnav .pn a:hover{border-color:var(--accent)}
+.gnav .pn small{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gnav .pn a.next{text-align:right}
+.plogo{display:block;height:84px;width:auto;margin-bottom:14px}
+.foot .inner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.foot img{width:22px;height:22px;border-radius:6px}
+.cover-ed{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.cover-ed .thumb{width:120px;height:68px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -147,8 +202,12 @@ pre.code{background:var(--soft);border-radius:5px;padding:12px;overflow-x:auto;f
 
 <header class="top">
   <div class="inner bar">
-    <a class="brand" href="#guias">Repara, Reutiliza, Prolonga</a>
+    <div class="brandrow">
+      <a class="brand" href="#inicio"><img src="/logo-icon.svg" alt="" width="34" height="34"><span>Repara, Reutiliza, Prolonga</span></a>
+      <a class="backbtn" id="back" href="#guias" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar aos guias</a>
+    </div>
     <nav class="nav" id="nav" aria-label="Secções">
+      <a href="#inicio" data-r="inicio">Início</a>
       <a href="#guias" data-r="guias">Guias</a>
       <a href="#diagnostico" data-r="diag">Diagnóstico</a>
       <a href="#reparacoes" data-r="rep">Reparações</a>
@@ -160,16 +219,53 @@ pre.code{background:var(--soft);border-radius:5px;padding:12px;overflow-x:auto;f
 <div class="pv" id="pv" hidden></div>
 
 <main>
+  <section id="v-inicio" class="view">
+    <div class="band home-hero">
+      <div class="inner hh">
+        <div>
+          <img class="hh-logo" src="/logo-icon.svg" alt="Logótipo Repara, Reutiliza, Prolonga" width="60" height="60">
+          <p class="tag">Repara, Reutiliza, Prolonga</p>
+          <h1>Antes de deitares fora, vê se ainda compensa arranjar</h1>
+          <p class="lead">Guias passo a passo para dar mais vida a telemóveis e portáteis, e uma ferramenta que compara o custo por ano de reparar com o de comprar outro.</p>
+          <div class="row">
+            <a class="btn primary big" href="#diagnostico">O meu aparelho avariou</a>
+            <a class="btn big" href="#guias" id="cta-old">Tenho um aparelho antigo</a>
+          </div>
+        </div>
+        <div class="hh-art" aria-hidden="true">
+          <img src="/img/capa-portatil-mais-ram.svg" alt="">
+          <img src="/img/capa-telemovel-camera-seguranca.svg" alt="">
+          <img src="/img/capa-portatil-lento-ssd.svg" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="inner stack">
+      <div class="facts" id="h-stats" aria-label="O site em números"></div>
+      <section>
+        <h2>Como funciona</h2>
+        <div class="steps3">
+          <a class="card hstep" href="#diagnostico"><span class="n">1</span><h3>Diz o que tens</h3><p>Escolhe o aparelho e a avaria. Quando há preços de oficinas reais, o site usa-os.</p></a>
+          <a class="card hstep" href="#diagnostico"><span class="n">2</span><h3>Vê o custo por ano</h3><p>Compara reparar com comprar outro e mostra o quão fiável é o resultado.</p></a>
+          <a class="card hstep" href="#guias"><span class="n">3</span><h3>Faz ou reutiliza</h3><p>Segue um guia passo a passo, ou dá uma segunda vida ao aparelho antigo.</p></a>
+        </div>
+      </section>
+      <section>
+        <div class="row spread"><h2>Para começar</h2><a href="#guias">Ver todos os guias</a></div>
+        <div id="h-feat" class="grid3"></div>
+      </section>
+      <section class="card hlaw">
+        <div><h2>Reparar também é uma questão de direitos</h2><p>Peças, manuais e software bloqueado decidem se uma reparação é possível e quanto custa. Vê o que mudou na Europa.</p></div>
+        <a class="btn" href="#direito">Direito à reparação</a>
+      </section>
+    </div>
+  </section>
+
   <section id="v-guias" class="view">
     <div class="band hero">
       <div class="inner">
-        <p class="tag">Reparar, reutilizar, manter</p>
-        <h1>Dá mais vida aos teus aparelhos</h1>
-        <p class="lead">Guias passo a passo para telemóveis, portáteis e consolas, e uma ferramenta que ajuda a decidir se compensa reparar ou comprar outro.</p>
-        <div class="row">
-          <a class="btn primary" href="#diagnostico">O meu aparelho avariou</a>
-          <button class="btn" id="cta-old" type="button">Tenho um aparelho antigo</button>
-        </div>
+        <p class="tag">Guias</p>
+        <h1>Guias passo a passo</h1>
+        <p class="lead" style="margin:0">Escolhe um guia para reparar, melhorar ou reutilizar um aparelho. Cada um diz o que precisas, os riscos e quando parar.</p>
       </div>
     </div>
     <div class="inner stack">
@@ -273,6 +369,7 @@ pre.code{background:var(--soft);border-radius:5px;padding:12px;overflow-x:auto;f
   <section id="v-sobre" class="view" hidden>
     <div class="inner stack">
       <header class="ph">
+        <img class="plogo" src="/logo-pt-claro.svg" alt="Repara, Reutiliza, Prolonga">
         <p class="tag">Sobre</p>
         <h1>Como isto funciona</h1>
       </header>
@@ -377,7 +474,7 @@ pre.code{background:var(--soft);border-radius:5px;padding:12px;overflow-x:auto;f
   </section>
 </main>
 
-<footer class="foot"><div class="inner"><span id="foot">Os preços são indicados por oficinas e não são orçamentos.</span> <a href="#admin">Admin</a></div></footer>
+<footer class="foot"><div class="inner"><img src="/logo-icon.svg" alt="" width="22" height="22"><span id="foot">Os preços são indicados por oficinas e não são orçamentos.</span> <a href="#admin">Admin</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -431,21 +528,26 @@ async function aiJson(prompt,tier){
 function setAi(){const on=aiReady();$$("[data-ai]").forEach(e=>{e.hidden=!on})}
 
 /* ---------- rotas ---------- */
-const VIEWS={guias:"v-guias",diag:"v-diag",rep:"v-rep",sobre:"v-sobre",direito:"v-direito",guia:"v-guia",admin:"v-admin"};
+const VIEWS={inicio:"v-inicio",guias:"v-guias",diag:"v-diag",rep:"v-rep",sobre:"v-sobre",direito:"v-direito",guia:"v-guia",admin:"v-admin"};
+let CUR="",POS=0;
 function route(){
   const h=(location.hash||"").replace(/^#/,"");
-  let v="guias",arg=null;
+  const was=CUR;if(was==="guias")POS=window.scrollY;
+  let v="inicio",arg=null;
   if(h.indexOf("guia-")===0){v="guia";arg=h.slice(5)}
+  else if(h==="guias")v="guias"
   else if(h==="diagnostico")v="diag";
   else if(h==="reparacoes")v="rep";
   else if(h==="sobre")v="sobre";
   else if(h==="direito")v="direito";
   else if(h==="admin")v="admin";
+  CUR=v;
   Object.keys(VIEWS).forEach(k=>{$("#"+VIEWS[k]).hidden=(k!==v)});
+  $("#back").hidden=(v!=="guia");
   $$("#nav a").forEach(a=>{const on=a.dataset.r===(v==="guia"?"guias":v);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(v==="guia")renderGuide(arg);
   if(v==="admin")renderAdmin();
-  window.scrollTo(0,0);
+  window.scrollTo(0,(v==="guias"&&was==="guia")?POS:0);
 }
 
 /* ---------- guias: lista ---------- */
@@ -468,11 +570,24 @@ function renderGrid(){
     return true});
   $("#g-count").textContent=list.length+(list.length===1?" guia":" guias");
   if(!list.length){$("#grid").innerHTML='<p class="empty">Nenhum guia com estes filtros. Tenta limpar a pesquisa ou pergunta à IA mais abaixo.</p>';return}
-  $("#grid").innerHTML=list.map(g=>`<a class="gcard" href="#guia-${esc(g.id)}">
+  $("#grid").innerHTML=list.map(gcardHtml).join("");
+}
+function gcardHtml(g){
+  return `<a class="gcard" href="#guia-${esc(g.id)}">
+    ${g.imagem?`<img class="gcover" src="${esc(imgSrc(g.imagem))}" alt="" loading="lazy">`:""}
+    <div class="gbody">
     <div class="row" style="justify-content:space-between;align-items:center">${tipoTag(g.tipo)}<span class="pill">${esc(g.aparelho)}</span></div>
     <h3>${esc(g.titulo)}</h3><p>${esc(g.resumo)}</p>
     <div class="gmeta"><span>${dots(g.dificuldade)} ${esc(DIF[g.dificuldade]||"")}</span><span>${esc(g.tempo)}</span>${g.estado?`<span>${esc(g.estado)}</span>`:""}</div>
-  </a>`).join("");
+    </div>
+  </a>`;
+}
+function renderHome(){
+  const st=$("#h-stats");if(!st)return;
+  const cell=(l,n)=>`<div><b>${l}</b><span class="stat">${n}</span></div>`;
+  st.innerHTML=cell("Guias",DATA.guias.length)+cell("Preços de reparação",DATA.reparacoes.length)+cell("Oficinas",DATA.oficinas.length)+cell("Custo de usar","0 €");
+  const feat=DATA.guias.slice().sort((a,b)=>(a.dificuldade-b.dificuldade)||0).slice(0,3);
+  $("#h-feat").innerHTML=feat.length?feat.map(gcardHtml).join(""):'<p class="empty">A carregar os guias...</p>';
 }
 
 /* ---------- guia: detalhe ---------- */
@@ -481,16 +596,17 @@ function renderGuide(id){
   const g=DATA.guias.find(x=>x.id===id);
   if(!DATA.guias.length){el.innerHTML='<div class="inner stack"><p class="empty">A carregar o guia...</p></div>';return}
   if(!g){el.innerHTML=`<div class="inner stack"><p class="crumb"><a href="#guias">Guias</a></p><h1>Guia não encontrado</h1><p class="lead">Este guia não existe ou mudou de endereço.</p><div><a class="btn primary" href="#guias">Ver todos os guias</a></div></div>`;return}
+  const gi=DATA.guias.indexOf(g),prevG=gi>0?DATA.guias[gi-1]:null,nextG=gi<DATA.guias.length-1?DATA.guias[gi+1]:null;
   const rep=g.reparacao_id?DATA.reparacoes.find(r=>r.id===g.reparacao_id):null;
   const ofic=rep?DATA.oficinas.find(o=>o.id===rep.oficina):null;
   const co=(c,k)=>`<div class="callout ${esc(c.tipo)}"><b class="k">${esc(k||c.titulo)}</b><p>${esc(c.texto)}</p></div>`;
   const stepsH=g.passos.map((p,i)=>`<li><div class="sn" aria-hidden="true">${i+1}</div><div>
     <h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>
-    ${p.foto?`<img src="${esc(imgSrc(p.foto))}" alt="${esc(p.titulo)}" style="border-radius:5px;border:1px solid var(--line)">`:""}
+    ${p.foto?`<figure class="sfig"><img src="${esc(imgSrc(p.foto))}" alt="${esc(p.legenda||p.titulo)}" loading="lazy">${p.legenda?`<figcaption>${esc(p.legenda)}</figcaption>`:""}</figure>`:""}
     ${p.nota?co({tipo:p.nota.tipo,texto:p.nota.texto},p.nota.tipo==="aviso"?"Atenção":"Dica"):""}
   </div></li>`).join("");
   el.innerHTML=`<div class="inner stack">
-    <p class="crumb" style="margin:0"><a href="#guias">Guias</a> / ${esc(g.aparelho)}</p>
+    <p class="crumb" style="margin:0"><a href="#inicio">Início</a> / <a href="#guias">Guias</a> / ${esc(g.aparelho)}</p>
     <header>
       <div class="row" style="align-items:center;margin-bottom:8px">${tipoTag(g.tipo)}<span class="pill">${esc(g.aparelho)}</span>${g.estado?`<span class="pill p-warn">${esc(g.estado)}</span>`:""}${g.fotos===false?'<span class="pill">Fotos próprias por adicionar</span>':""}</div>
       <h1>${esc(g.titulo)}</h1>
@@ -502,6 +618,7 @@ function renderGuide(id){
         <div><b>Risco</b>${esc(g.risco)}</div>
       </div>
     </header>
+    ${g.imagem?`<figure class="gfig"><img src="${esc(imgSrc(g.imagem))}" alt="${esc(g.titulo)}"></figure>`:""}
     ${rep?`<div class="callout info"><b class="k">Preferes mandar fazer?</b><p>Numa oficina custa ${eur.format(rep.preco)} (${esc(rep.preco_tipo.toLowerCase())}), segundo ${esc(ofic?ofic.nome:"a oficina")}. <a href="#reparacoes">Ver preços e oficinas</a> ou <a href="#diagnostico">ver se compensa</a>.</p></div>`:""}
     <div class="two">
       <section class="card sec"><h2>O que precisas</h2><ul class="plain">${g.precisas.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
@@ -514,7 +631,10 @@ function renderGuide(id){
     </div>
     <section class="card sec"><h2>Custo e benefício</h2><p style="margin:0">${esc(g.custoBeneficio)}</p></section>
     <section class="src"><b>Fontes e revisão.</b> ${g.fontes.map(esc).join(" ")} Última revisão: ${esc(fdate(g.revisao))}.</section>
-    <div class="row"><a class="btn" href="#guias">Voltar aos guias</a><a class="btn primary" href="#diagnostico">Ver se compensa reparar</a></div>
+    <nav class="gnav" aria-label="Navegação entre guias">
+      <div class="row"><a class="btn big" href="#guias">← Voltar aos guias</a><a class="btn primary big" href="#diagnostico">Ver se compensa reparar</a></div>
+      ${(prevG||nextG)?`<div class="pn">${prevG?`<a href="#guia-${esc(prevG.id)}"><small>← Guia anterior</small><span>${esc(prevG.titulo)}</span></a>`:"<span></span>"}${nextG?`<a class="next" href="#guia-${esc(nextG.id)}"><small>Guia seguinte →</small><span>${esc(nextG.titulo)}</span></a>`:"<span></span>"}</div>`:""}
+    </nav>
   </div>`;
 }
 
@@ -726,7 +846,7 @@ function updateBanner(){
 }
 function refreshAll(){
   applyLocal();
-  buildFilters();renderGrid();
+  buildFilters();renderGrid();renderHome();
   if(diagReady)refreshFaults();
   renderRep();$("#r-shops").innerHTML=shopsHtml("");
   const last=DATA.reparacoes.map(x=>x.data).sort().pop();
@@ -749,14 +869,15 @@ function normGuide(g,touch){
     antes:(g.antes||[]).filter(a=>a&&a.texto).map(a=>({tipo:a.tipo==="info"?"info":"aviso",titulo:a.titulo||"",texto:String(a.texto)})),
     passos:(g.passos||[]).filter(p=>p&&(p.titulo||p.texto)).map(p=>{
       const q={titulo:p.titulo||"",texto:p.texto||""};
-      if(p.foto)q.foto=p.foto;
+      if(p.foto){q.foto=p.foto;if(p.legenda)q.legenda=String(p.legenda)}
       if(p.nota&&p.nota.tipo&&p.nota.texto)q.nota={tipo:p.nota.tipo==="aviso"?"aviso":"dica",texto:String(p.nota.texto)};
       return q}),
     parar:{intro:(g.parar&&g.parar.intro)||"Pára e pede ajuda se:",itens:((g.parar&&g.parar.itens)||[]).map(String)},
     confirmar:(g.confirmar||[]).map(String),custoBeneficio:g.custoBeneficio||"",fontes:(g.fontes||[]).map(String)
   };
   if(g.reparacao_id)o.reparacao_id=g.reparacao_id;
-  o.fotos=o.passos.some(p=>p.foto);
+  if(g.imagem)o.imagem=String(g.imagem);
+  o.fotos=o.passos.some(p=>p.foto&&!/\.svg$/i.test(p.foto));
   return o;
 }
 function normItem(kind,x){
@@ -811,15 +932,17 @@ function guideList(){
     <p class="note" style="margin:0">Carrega um ficheiro .json com um guia ou uma lista de guias. Se o id já existir, o guia é substituído.</p>
     <div class="tw"><table><tr><th>Guia</th><th>Tipo</th><th>Aparelho</th><th></th></tr>${rows||'<tr><td class="empty">Ainda não há guias.</td></tr>'}</table></div>
     <details><summary>Modelo de ficheiro de guia</summary><pre class="code">${esc(JSON.stringify(TEMPLATE,null,2))}</pre><button class="btn" data-act="copy-tpl" type="button">Copiar modelo</button>
-    <p class="note" style="margin:8px 0 0">As fotos juntam-se no editor, passo a passo. Num ficheiro, o campo opcional foto de um passo aponta para um ficheiro da pasta img, por exemplo img/o-meu-guia-1.jpg.</p></details></div>`;
+    <p class="note" style="margin:8px 0 0">As fotos juntam-se no editor, passo a passo. Também podes juntar uma imagem de capa. Num ficheiro, o campo opcional imagem (capa) e o campo foto de um passo apontam para um ficheiro da pasta img, por exemplo img/o-meu-guia-1.jpg.</p></details></div>`;
 }
 function guideEditor(){
   const g=EDIT,rep=[["","Nenhum"]].concat(DATA.reparacoes.map(r=>[r.id,r.categoria+": "+r.avaria]));
   const antes=g.antes.map((a,i)=>`<div class="sub rep"><div class="fields">${sel(`antes.${i}.tipo`,"Tipo",a.tipo,[["aviso","Aviso"],["info","Informação"]])}${fld(`antes.${i}.titulo`,"Título",a.titulo)}${fld(`antes.${i}.texto`,"Texto",a.texto,{full:1,area:1,rows:3})}</div><div class="row" style="margin-top:8px"><button class="btn" data-act="a-del" data-i="${i}" type="button">Remover</button></div></div>`).join("");
   const passos=g.passos.map((p,i)=>`<div class="sub rep"><p class="tag" style="margin:0 0 8px">Passo ${i+1}</p><div class="fields">${fld(`passos.${i}.titulo`,"Título",p.titulo,{full:1})}${fld(`passos.${i}.texto`,"Texto",p.texto,{full:1,area:1,rows:3})}${sel(`passos.${i}.nota.tipo`,"Nota",(p.nota&&p.nota.tipo)||"",[["","Sem nota"],["dica","Dica"],["aviso","Atenção"]])}${fld(`passos.${i}.nota.texto`,"Texto da nota",(p.nota&&p.nota.texto)||"")}</div>
+    ${p.foto?`<div class="fields" style="margin-top:8px">${fld(`passos.${i}.legenda`,"Legenda da foto (opcional)",p.legenda||"",{full:1})}</div>`:""}
     <div class="row" style="margin-top:8px;align-items:center">${p.foto?`<img class="thumb" src="${esc(imgSrc(p.foto))}" alt="">`:""}<label class="btn filebtn">${p.foto?"Trocar foto":"Juntar foto"}<input type="file" accept="image/*" data-foto="${i}" hidden></label>${p.foto?`<button class="btn" data-act="p-nofoto" data-i="${i}" type="button">Tirar foto</button>`:""}<button class="btn" data-act="p-up" data-i="${i}" type="button">Subir</button><button class="btn" data-act="p-down" data-i="${i}" type="button">Descer</button><button class="btn" data-act="p-del" data-i="${i}" type="button">Remover passo</button></div></div>`).join("");
   return `<form class="card sec" id="ge" autocomplete="off">
     <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${AD.isNew?"Novo guia":"Editar guia"}</h2><button class="btn" data-act="e-cancel" type="button">Cancelar</button></div>
+    <div class="sub"><p class="tag" style="margin:0 0 8px">Imagem de capa</p><div class="cover-ed">${g.imagem?`<img class="thumb" src="${esc(imgSrc(g.imagem))}" alt="">`:'<span class="hint">Sem imagem. Aparece no cartão do guia e no topo do guia.</span>'}<label class="btn filebtn">${g.imagem?"Trocar imagem":"Juntar imagem"}<input type="file" accept="image/*" data-capa="1" hidden></label>${g.imagem?'<button class="btn" data-act="g-nocapa" type="button">Tirar imagem</button>':""}</div></div>
     <div class="fields">
       ${fld("titulo","Título",g.titulo,{full:1})}
       ${sel("tipo","Tipo",g.tipo,Object.entries(TIPOS))}
@@ -881,7 +1004,7 @@ function crudList(kind){
     <div class="tw"><table>${head}${rows||'<tr><td class="empty">Ainda não há dados.</td></tr>'}</table></div></div>`;
 }
 function exportHtml(){
-  const imgs=new Set();DATA.guias.forEach(g=>g.passos.forEach(p=>{if(p.foto&&LOCAL.imgs&&LOCAL.imgs[p.foto])imgs.add(p.foto)}));
+  const imgs=new Set();DATA.guias.forEach(g=>{if(g.imagem&&LOCAL.imgs&&LOCAL.imgs[g.imagem])imgs.add(g.imagem);g.passos.forEach(p=>{if(p.foto&&LOCAL.imgs&&LOCAL.imgs[p.foto])imgs.add(p.foto)})});
   const rows=KINDS.map(k=>`<tr><td>${esc(FILE[k])}</td><td class="num">${DATA[k].length}</td><td>${LOCAL[k]?'<span class="pill p-warn">Alterado</span>':'<span class="pill">Igual ao publicado</span>'}</td><td><button class="btn" data-act="copy-json" data-k="${k}" type="button">Copiar</button></td></tr>`).join("");
   return `<div class="card sec"><h2>Exportar ficheiros</h2>
     <p class="note" style="margin:0">Para publicar, substitui os ficheiros da pasta <b>data</b> do teu site pelos novos${imgs.size?` e junta as ${imgs.size} fotos novas à pasta <b>img</b>`:""}. O pacote já traz tudo no sítio certo.</p>
@@ -914,10 +1037,11 @@ function resizeImage(file,max,q){
 async function addPhoto(i,file){
   try{
     const data=await resizeImage(file);
-    const path=`img/${EDIT.id||slug(EDIT.titulo)||"guia"}-${i+1}-${Date.now().toString(36)}.jpg`;
+    const cover=(i==="capa");
+    const path=`img/${EDIT.id||slug(EDIT.titulo)||"guia"}-${cover?"capa":i+1}-${Date.now().toString(36)}.jpg`;
     LOCAL.imgs[path]=data;
     if(!saveLocal()){delete LOCAL.imgs[path];AD.msg="Sem espaço no browser para esta foto. Exporta os ficheiros e tenta uma foto mais pequena.";renderAdmin();return}
-    EDIT.passos[i].foto=path;renderAdmin();
+    if(cover)EDIT.imagem=path;else EDIT.passos[i].foto=path;renderAdmin();
   }catch(e){AD.msg="Não consegui ler essa imagem.";renderAdmin()}
 }
 async function importFile(file,kind){
@@ -971,7 +1095,7 @@ async function makeZip(){
   if(!window.JSZip){AD.msg="O módulo de zip não carregou. Usa os botões Copiar em cada ficheiro.";renderAdmin();return}
   const z=new JSZip(),used=new Set();
   KINDS.forEach(k=>z.file("data/"+FILE[k],JSON.stringify(DATA[k],null,2)+"\n"));
-  DATA.guias.forEach(g=>g.passos.forEach(p=>{if(p.foto&&LOCAL.imgs&&LOCAL.imgs[p.foto])used.add(p.foto)}));
+  DATA.guias.forEach(g=>{if(g.imagem&&LOCAL.imgs&&LOCAL.imgs[g.imagem])used.add(g.imagem);g.passos.forEach(p=>{if(p.foto&&LOCAL.imgs&&LOCAL.imgs[p.foto])used.add(p.foto)})});
   used.forEach(p=>z.file(p,LOCAL.imgs[p].split(",")[1],{base64:true}));
   const blob=await z.generateAsync({type:"blob"}),a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download="repara-dados-"+today()+".zip";document.body.appendChild(a);a.click();a.remove();
@@ -993,6 +1117,7 @@ function bindAdmin(){
       if(t.id==="ad-up-g")await importFile(f,"guias");
       else if(t.id==="ad-up-c")await importFile(f,AD.tab);
       else if(t.dataset.foto!=null&&EDIT)await addPhoto(+t.dataset.foto,f);
+      else if(t.dataset.capa!=null&&EDIT)await addPhoto("capa",f);
       t.value="";
     }
   });
@@ -1013,7 +1138,8 @@ function bindAdmin(){
       case "p-del":EDIT.passos.splice(i,1);renderAdmin();break;
       case "p-up":if(i>0){const t=EDIT.passos[i];EDIT.passos[i]=EDIT.passos[i-1];EDIT.passos[i-1]=t}renderAdmin();break;
       case "p-down":if(i<EDIT.passos.length-1){const t=EDIT.passos[i];EDIT.passos[i]=EDIT.passos[i+1];EDIT.passos[i+1]=t}renderAdmin();break;
-      case "p-nofoto":delete EDIT.passos[i].foto;renderAdmin();break;
+      case "p-nofoto":delete EDIT.passos[i].foto;delete EDIT.passos[i].legenda;renderAdmin();break;
+      case "g-nocapa":delete EDIT.imagem;renderAdmin();break;
       case "g-save":saveGuide();break;
       case "c-new":EDIT=blankItem(AD.tab);AD.edit=true;AD.isNew=true;renderAdmin();break;
       case "c-edit":EDIT=clone(DATA[AD.tab].find(x=>x.id===id));AD.edit=true;AD.isNew=false;renderAdmin();break;
@@ -1071,11 +1197,11 @@ function loginHtml(){
     ${why?`<p class="note" style="margin:0"><b>${esc(why)}</b></p>`:""}
     <label>Palavra-passe<input id="ad-pw" type="password" autocomplete="current-password"></label>
     <div class="row"><button class="btn primary" data-act="login" type="button">Entrar</button></div>
-    <p class="note" style="margin:0">Admin Zone</p></div>`;
+    <p class="note" style="margin:0">A palavra-passe é o segredo ADMIN_PASSWORD que criaste no Cloudflare.</p></div>`;
 }
 function publicarHtml(){
   const ks=KINDS.filter(k=>LOCAL[k]);
-  const used=new Set();DATA.guias.forEach(g=>g.passos.forEach(p=>{if(p.foto&&LOCAL.imgs&&LOCAL.imgs[p.foto])used.add(p.foto)}));
+  const used=new Set();DATA.guias.forEach(g=>{if(g.imagem&&LOCAL.imgs&&LOCAL.imgs[g.imagem])used.add(g.imagem);g.passos.forEach(p=>{if(p.foto&&LOCAL.imgs&&LOCAL.imgs[p.foto])used.add(p.foto)})});
   const rows=KINDS.map(k=>`<tr><td>${esc(FILE[k])}</td><td class="num">${DATA[k].length}</td><td>${LOCAL[k]?'<span class="pill p-warn">Por publicar</span>':'<span class="pill">Igual ao site</span>'}</td></tr>`).join("");
   return `<div class="card sec"><h2>Publicar no site</h2>
     <p class="note" style="margin:0">Quando editas guias, preços ou oficinas, as alterações ficam primeiro só neste browser. Carrega em Publicar para as guardar no servidor, e passam a aparecer para toda a gente.</p>
@@ -1088,7 +1214,7 @@ async function publish(){
   if(!ks.length||AD.busy)return;
   AD.busy=true;renderAdmin();
   try{
-    const used=new Set();DATA.guias.forEach(g=>g.passos.forEach(p=>{if(p.foto&&LOCAL.imgs&&LOCAL.imgs[p.foto])used.add(p.foto)}));
+    const used=new Set();DATA.guias.forEach(g=>{if(g.imagem&&LOCAL.imgs&&LOCAL.imgs[g.imagem])used.add(g.imagem);g.passos.forEach(p=>{if(p.foto&&LOCAL.imgs&&LOCAL.imgs[p.foto])used.add(p.foto)})});
     for(const path of used)await srv("api/admin/img?name="+encodeURIComponent(path.replace(/^img\//,"")),{method:"PUT",body:dataUrlToBlob(LOCAL.imgs[path])});
     for(const k of ks)await srv("api/admin/file?name="+k,{method:"PUT",body:JSON.stringify(DATA[k],null,2)+"\n"});
     await reloadBase();
@@ -1229,7 +1355,7 @@ function bindList(){
   $("#f-tipo").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;F.tipo=b.dataset.v;renderGrid()});
   $("#f-dev").addEventListener("change",e=>{F.dev=e.target.value;renderGrid()});
   $("#f-q").addEventListener("input",e=>{F.q=e.target.value.trim();renderGrid()});
-  $("#cta-old").addEventListener("click",()=>{F.tipo="reutilizar";renderGrid();$("#toolbar").scrollIntoView({behavior:"smooth",block:"start"})});
+  $("#cta-old").addEventListener("click",()=>{F.tipo="reutilizar";renderGrid()});
   $("#ai-go").addEventListener("click",askIdeas);
   $("#ai-dev").addEventListener("keydown",e=>{if(e.key==="Enter")askIdeas()});
 }
@@ -1239,7 +1365,7 @@ function start(){
   srvInit().then(()=>{setAi();return Promise.all([get("data/guias.json"),get("data/reparacoes.json"),get("data/oficinas.json")])}).then(([g,r,o])=>{
     BASE.guias=g;BASE.reparacoes=r;BASE.oficinas=o;
     loadLocal();applyLocal();
-    buildFilters();renderGrid();initDiag();
+    buildFilters();renderGrid();renderHome();initDiag();
     refreshAll();route();
   }).catch(()=>{
     $("#grid").innerHTML='<p class="empty">Não consegui carregar os dados do site. Recarrega a página.</p>';

@@ -1,0 +1,14 @@
+{
+  "name": "Repara, Reutiliza, Prolonga",
+  "short_name": "Repara",
+  "description": "Guias passo a passo e uma ferramenta para decidir se compensa reparar, reutilizar ou substituir um aparelho.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F7F6",
+  "theme_color": "#0E7A53",
+  "lang": "pt-PT",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

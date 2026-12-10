@@ -92,7 +92,8 @@
     "fontes": [
       "Descrições das apps Alfred Camera e IP Webcam nas lojas de aplicações.",
       "Guia escrito para este projeto, ainda sem teste prático com utilizadores."
-    ]
+    ],
+    "imagem": "img/capa-telemovel-camera-seguranca.svg"
   },
   {
     "id": "portatil-aquece-limpeza",
@@ -196,7 +197,8 @@
       "Preço da oficina: Mediatronik, resposta por email enviada a este projeto, novembro de 2026.",
       "Guia escrito para este projeto, ainda sem teste prático com utilizadores.",
       "Procedimento geral. O teu modelo pode diferir, por isso consulta o manual do fabricante."
-    ]
+    ],
+    "imagem": "img/capa-portatil-aquece-limpeza.svg"
   },
   {
     "id": "portatil-lento-ssd",
@@ -287,7 +289,8 @@
     "fontes": [
       "Guia escrito para este projeto, ainda sem teste prático com utilizadores.",
       "Confirma os detalhes do teu modelo no manual do fabricante."
-    ]
+    ],
+    "imagem": "img/capa-portatil-lento-ssd.svg"
   },
   {
     "id": "portatil-mais-ram",
@@ -357,7 +360,9 @@
       },
       {
         "titulo": "Troca ou junta o módulo",
-        "texto": "Para tirar um módulo, abre os dois clipes metálicos laterais. O módulo levanta sozinho, inclinado. Puxa-o a direito. Para pôr o novo, encaixa-o inclinado (cerca de 30 graus) até ao fundo e pressiona-o para baixo até os clipes fecharem com um estalido."
+        "texto": "Para tirar um módulo, abre os dois clipes metálicos laterais. O módulo levanta sozinho, inclinado. Puxa-o a direito. Para pôr o novo, encaixa-o inclinado (cerca de 30 graus) até ao fundo e pressiona-o para baixo até os clipes fecharem com um estalido.",
+        "foto": "img/passo-ram-encaixe.svg",
+        "legenda": "Ilustração: o módulo entra inclinado, a cerca de 30 graus, e depois desce até os clipes fecharem."
       },
       {
         "titulo": "Fecha e liga",
@@ -386,7 +391,8 @@
     "fontes": [
       "Guia escrito para este projeto a partir de procedimentos gerais, ainda sem teste prático com utilizadores.",
       "Confirma o tipo e o máximo de RAM no manual do fabricante do teu modelo."
-    ]
+    ],
+    "imagem": "img/capa-portatil-mais-ram.svg"
   },
   {
     "id": "portatil-antigo-linux",
@@ -490,7 +496,8 @@
     "fontes": [
       "Guia escrito para este projeto a partir de procedimentos gerais, ainda sem teste prático com utilizadores.",
       "Requisitos e passos de instalação: site oficial da distribuição que escolheres."
-    ]
+    ],
+    "imagem": "img/capa-portatil-antigo-linux.svg"
   },
   {
     "id": "telemovel-leitor-musica",
@@ -569,7 +576,8 @@
     "custoBeneficio": "É a forma mais fácil de reutilizar um telemóvel: não custa quase nada e evita comprar uma coluna ou rádio novo. O risco principal é a bateria envelhecida, por isso a inspeção vem sempre primeiro.",
     "fontes": [
       "Guia escrito para este projeto a partir de procedimentos gerais, ainda sem teste prático com utilizadores."
-    ]
+    ],
+    "imagem": "img/capa-telemovel-leitor-musica.svg"
   },
   {
     "id": "telemovel-lento-espaco",
@@ -656,7 +664,8 @@
     "fontes": [
       "Guia escrito para este projeto a partir de procedimentos gerais, ainda sem teste prático com utilizadores.",
       "Os nomes dos menus mudam com a marca e a versão do sistema."
-    ]
+    ],
+    "imagem": "img/capa-telemovel-lento-espaco.svg"
   },
   {
     "id": "apagar-dados-antes-de-entregar",
@@ -736,7 +745,8 @@
     "fontes": [
       "Guia escrito para este projeto a partir de procedimentos gerais, ainda sem teste prático com utilizadores.",
       "Os nomes dos menus mudam com a marca, o sistema e a versão. Confirma no suporte do fabricante."
-    ]
+    ],
+    "imagem": "img/capa-apagar-dados-antes-de-entregar.svg"
   },
   {
     "id": "disco-antigo-externo",
@@ -777,7 +787,9 @@
     "passos": [
       {
         "titulo": "Confirma o tipo de disco",
-        "texto": "Vê a etiqueta do disco: o formato (2,5 polegadas ou M.2), a ligação (SATA ou NVMe) e a espessura."
+        "texto": "Vê a etiqueta do disco: o formato (2,5 polegadas ou M.2), a ligação (SATA ou NVMe) e a espessura.",
+        "foto": "img/passo-disco-tipos.svg",
+        "legenda": "Ilustração: um disco SATA de 2,5 polegadas e um SSD M.2 NVMe precisam de caixas diferentes."
       },
       {
         "titulo": "Compra a caixa",
@@ -820,6 +832,7 @@
     "custoBeneficio": "Por uma caixa barata, evitas comprar um disco externo novo para cópias menos críticas. Não é uma solução para guardar tudo o que é importante.",
     "fontes": [
       "Guia escrito para este projeto a partir de procedimentos gerais, ainda sem teste prático com utilizadores."
-    ]
+    ],
+    "imagem": "img/capa-disco-antigo-externo.svg"
   }
 ]
